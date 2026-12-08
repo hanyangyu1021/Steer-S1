@@ -21,7 +21,7 @@ window.STEER_CONTENT = {
     {name: 'Haitao Lin', url: 'https://hetolin.github.io/', affiliation: '2', note: '†'},
     {name: 'Qijin She', url: 'https://qijinshe.github.io/', affiliation: '1'},
     {name: 'Wun Lam Yeung', affiliation: '1'},
-    {name: 'Yu Liu', affiliation: '3,2'},
+    {name: 'Yu Liu', url: 'https://rainyrobo.github.io/', affiliation: '3,2'},
     {name: 'Yutong Wang', affiliation: '1'},
     {name: 'Jingbo Zhang', url: 'https://eckertzhang.github.io/', affiliation: '2'},
     {name: 'Zeyu Huang', affiliation: '2'},
