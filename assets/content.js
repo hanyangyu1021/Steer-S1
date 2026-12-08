@@ -42,7 +42,7 @@ window.STEER_CONTENT = {
   kpis: [
     {value: '6,506h', label: 'SteerData', sub: '700K episodes · 6 sources', tone: 'teal'},
     {value: '+55%', label: 'Scaling Gain', sub: '25% → 80% vs +11% vanilla', tone: 'cyan'},
-    {value: '69.4%', label: 'RoboTwin C2R', sub: '55.6% → 69.4% (+13.8 pp)', tone: 'blue'},
+    {value: '80.1%', label: 'RoboTwin C2R', sub: '90.8% Clean · 69.4% Rand', tone: 'blue'},
     {value: '34.2 / 41.7', label: 'RoboDojo', sub: '34.24% SR · 41.67 progress', tone: 'teal'},
     {value: '22×', label: 'Faster · −96% Tokens', sub: 'vs Direct VLM Control', tone: 'amber'}
   ],
@@ -135,8 +135,8 @@ window.STEER_CONTENT = {
   // Simulation & Ablation quantitative cards
   simBenchmarks: {
     robotwinOverall: {
-      title: 'RoboTwin 2.0 (50 Tasks)',
-      note: 'Overall mean across Clean (C2C) & Randomized (C2R)',
+      title: 'RoboTwin C2R (50 Tasks)',
+      note: 'Overall mean across Clean & Randomized splits',
       headline: '80.1',
       delta: '+8.8 pp vs UniWAM · +11.1 pp vs OpenWAM-α',
       bars: [
@@ -146,8 +146,8 @@ window.STEER_CONTENT = {
         {name: 'Steer-S1 (S2+S1)', value: 80.10, tone: 'ours'}
       ],
       splits: [
-        {label: 'C2C (Clean)', s1: 90.40, s2: 90.80, gain: '+0.4 pp'},
-        {label: 'C2R (Randomized)', s1: 55.60, s2: 69.40, gain: '+13.8 pp'}
+        {label: 'Clean', s1: 90.40, s2: 90.80, gain: '+0.4 pp'},
+        {label: 'Randomized', s1: 55.60, s2: 69.40, gain: '+13.8 pp'}
       ]
     },
     guidanceAblation: {
