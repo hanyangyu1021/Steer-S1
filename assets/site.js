@@ -102,18 +102,45 @@
     });
   }
 
-  // Overview player: automatically switches to YouTube if content.js sets youtubeId, otherwise plays self-hosted V13 Web MP4
+  // Overview player: automatically switches to YouTube if content.js sets youtubeId, otherwise plays self-hosted Web MP4
   const ytId = (C.youtubeId || '').trim() || ((C.links.video || '').match(/(?:youtu\.be\/|v=)([\w-]{11})/) || [])[1] || '';
   const ovWrap = $('#overview-player');
   const ovVideo = $('#overview-video');
+  const ytEmbedUrl = (startSec = 0, autoplay = false) => {
+    const params = new URLSearchParams({rel: '0', playsinline: '1'});
+    if (autoplay) params.set('autoplay', '1');
+    if (startSec > 0) params.set('start', String(Math.floor(startSec)));
+    return `https://www.youtube.com/embed/${ytId}?${params.toString()}`;
+  };
+  let ovIframe = null;
   if (ytId) {
-    ovWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0&playsinline=1" title="Steer-S1 Full Demo Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    ovWrap.innerHTML = `<iframe src="${ytEmbedUrl(0, false)}" title="Steer-S1 Full Demo Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    ovIframe = ovWrap.querySelector('iframe');
   }
 
-  // Chapter buttons for self-hosted video (or seek hint)
+  // Chapter buttons (works for both YouTube embed & self-hosted fallback)
   const chBar = $('#chapter-bar');
   const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  if (!ytId && ovVideo) {
+  if (ytId && ovIframe) {
+    const chBtns = (C.videoChapters || []).map((ch, idx) => {
+      const b = el('button', 'chapter-btn');
+      b.type = 'button';
+      if (idx === 0) b.classList.add('is-active');
+      b.append(el('span', '', fmtTime(ch.time)), document.createTextNode(ch.label));
+      b.addEventListener('click', () => {
+        ovIframe.src = ytEmbedUrl(ch.time, true);
+        chBtns.forEach((c, k) => c.classList.toggle('is-active', k === idx));
+      });
+      chBar.append(b);
+      return b;
+    });
+    const ytOut = el('a', 'chapter-btn');
+    ytOut.href = C.links?.video || `https://youtu.be/${ytId}`;
+    ytOut.target = '_blank';
+    ytOut.rel = 'noopener noreferrer';
+    ytOut.append(el('span', '', 'YouTube'), document.createTextNode('Open ↗'));
+    chBar.append(ytOut);
+  } else if (ovVideo) {
     const chBtns = (C.videoChapters || []).map(ch => {
       const b = el('button', 'chapter-btn');
       b.type = 'button';
@@ -140,9 +167,9 @@
   let heldBeforeFilm = false;
   const openFilm = () => {
     heldBeforeFilm = stageHeld; stageHeld = true; stageVideo.pause();
-    if (ovVideo && !ovVideo.paused) ovVideo.pause();
+    if (!ytId && ovVideo && !ovVideo.paused) ovVideo.pause();
     if (ytId) {
-      filmBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0&playsinline=1&autoplay=1" title="Steer-S1 Full Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      filmBox.innerHTML = `<iframe src="${ytEmbedUrl(0, true)}" title="Steer-S1 Full Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     } else {
       filmBox.innerHTML = `<video src="assets/videos/overview.mp4?v=14" poster="assets/videos/overview.webp?v=14" controls autoplay playsinline></video>`;
     }

@@ -6,13 +6,13 @@ window.STEER_CONTENT = {
   subtitle: 'A steerable World-Action Model that unifies frontier VLM reasoning (System 2) with fast, fine-grained motor execution (System 1) through large-scale Steerability Pretraining and Guidance Progress Modeling.',
 
   // Set youtubeId (e.g. 'dQw4w9WgXcQ') to switch the Overview & Theater player from self-hosted Web MP4 to YouTube.
-  youtubeId: '',
+  youtubeId: '6qsdo36M62k',
 
   // Leave paper / model / video empty to show "Coming Soon"; fill any valid https URL to activate automatically.
   links: {
     paper: '',
     code: 'https://github.com/hanyangyu1021/Steer-S1',
-    video: '',
+    video: 'https://youtu.be/6qsdo36M62k',
     model: ''
   },
 
