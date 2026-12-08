@@ -56,8 +56,8 @@ window.STEER_CONTENT = {
       badge: '6,506 Hours · 700K Episodes',
       title: 'SteerData: 6.5K-Hour Cross-Embodiment Steerable Corpus',
       desc: 'Compiled from 6 heterogeneous sources (InternData-A1, DROID, XDOF, AgiBot World 2026, MimicGen, and self-collected demonstrations), aligned to a canonical TCP-centric action frame with subtask language (What), target bounding boxes (Which), and 2D end-effector trajectories (How).',
-      video: 'assets/videos/method-steerdata.mp4?v=14',
-      poster: 'assets/videos/method-steerdata.webp?v=14',
+      video: 'assets/videos/method-steerdata.mp4?v=15',
+      poster: 'assets/videos/method-steerdata.webp?v=15',
       pills: [
         {k: 'What', v: 'Subtask instruction'},
         {k: 'Which', v: 'Target bounding boxes'},
@@ -71,8 +71,8 @@ window.STEER_CONTENT = {
       badge: 'MoT + Flow Matching + GPM',
       title: 'Steerability Pretraining & Guidance Progress Modeling (GPM)',
       desc: 'Couples a Wan2.2-TI2V-5B video backbone with a dedicated action expert via mixed attention. GPM supervises guidance following by rendering tracked target boxes and only the remaining trajectory suffix in predicted future frames, while 30% independent guidance masking teaches one policy to operate both standalone and guided.',
-      video: 'assets/videos/method-training.mp4?v=14',
-      poster: 'assets/videos/method-training.webp?v=14',
+      video: 'assets/videos/method-training.mp4?v=15',
+      poster: 'assets/videos/method-training.webp?v=15',
       pills: [
         {k: 'Backbone', v: 'Wan2.2-TI2V-5B + Action Expert'},
         {k: 'Masking', v: 'p = 0.3 Box / Traj dropout'},
@@ -86,8 +86,8 @@ window.STEER_CONTENT = {
       badge: 'System 2 (VLM) + System 1 (~150ms)',
       title: 'Two-System Closed-Loop Execution (S1 Only & S2 + S1)',
       desc: 'Acts autonomously from task instructions alone as System 1 (~150 ms per action chunk). For reasoning, open-world generalization, or one-shot in-context learning, a frontier VLM (System 2) inspects observations, proposes updated subtasks, boxes, and 2D paths, and delegates precision motor control to Steer-S1.',
-      video: 'assets/videos/method-inference.mp4?v=14',
-      poster: 'assets/videos/method-inference.webp?v=14',
+      video: 'assets/videos/method-inference.mp4?v=15',
+      poster: 'assets/videos/method-inference.webp?v=15',
       pills: [
         {k: 'S1 Latency', v: '~150 ms / action chunk'},
         {k: 'S2 Role', v: 'Subtask + BBox + 2D path'},
