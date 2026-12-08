@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Steer-S1 · Scaling World-Action Models via Steerability Pretraining</title>
+  <meta name="description" content="Steer-S1 is a steerable World-Action Model pretrained on 6.5K hours of SteerData with Guidance Progress Modeling (GPM), uniting frontier VLM reasoning (System 2) with fast, fine-grained robot manipulation (System 1).">
+  <meta name="theme-color" content="#090B12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Steer-S1: Scaling World-Action Models via Steerability Pretraining">
+  <meta property="og:description" content="6.5K-hour Steerability Pretraining + Guidance Progress Modeling + Two-System VLM-Guided Execution. 80.1% on RoboTwin 2.0, up to 22× faster & 96% fewer VLM tokens.">
+  <meta property="og:image" content="https://hanyangyu1021.github.io/Steer-S1/assets/images/teaser.webp">
+  <meta property="og:url" content="https://hanyangyu1021.github.io/Steer-S1/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://hanyangyu1021.github.io/Steer-S1/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=20261208-1">
+  <script defer src="assets/content.js?v=20261208-1"></script>
+  <script defer src="assets/site.js?v=20261208-1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================================================ FLOATING GLASS NAV -->
+<nav class="nav is-hidden" aria-label="Main navigation">
+  <a class="wordmark" href="#top"><i class="wm-dot" aria-hidden="true"></i>Steer-S1</a>
+  <div class="nav-links">
+    <a href="#method">Method</a>
+    <a href="#video">Video</a>
+    <a href="#results">Results</a>
+    <a href="#real-world">Real World</a>
+    <a href="#analysis">Scaling &amp; GPM</a>
+    <a href="#citation">BibTeX</a>
+  </div>
+  <a class="nav-pill" href="https://github.com/hanyangyu1021/Steer-S1" target="_blank" rel="noopener noreferrer">Code</a>
+  <button class="nav-pill solid" type="button" data-film-open>Watch Video</button>
+</nav>
+
+<main id="main">
+<!-- ============================================================ COVER: FULLSCREEN OPENING REEL -->
+<section class="intro" id="intro" aria-label="Opening video">
+  <video class="stage-video" poster="assets/videos/hero.webp" autoplay muted playsinline preload="auto" aria-label="Steer-S1 opening reel: precision switch flipping, multi-task highlights, and Steer-S1 title reveal.">
+    <source src="assets/videos/hero-sm.mp4" type="video/mp4" media="(max-width: 900px)">
+    <source src="assets/videos/hero.mp4" type="video/mp4">
+  </video>
+  <div class="intro-scrim" aria-hidden="true"></div>
+  <div class="intro-badge" aria-hidden="true">
+    <span class="dot"></span>
+    <span>STEER-S1 · WORLD-ACTION MODEL</span>
+  </div>
+  <div class="intro-tools">
+    <button class="vbtn" id="stage-toggle" type="button" aria-label="Pause opening video">
+      <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg>
+      <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>
+    </button>
+    <button class="cta" type="button" data-film-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      Watch full video
+    </button>
+  </div>
+  <a class="intro-cue" href="#top" aria-label="Scroll to the title">Scroll<span aria-hidden="true"></span></a>
+</section>
+
+<!-- ============================================================ TITLE & HERO -->
+<header class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap-mid hero-head">
+    <p class="eyebrow"><span class="eyebrow-chip">Steer-S1</span></p>
+    <h1 class="hx">Scaling World-Action Models<br>via <span class="grad-text">Steerability Pretraining</span></h1>
+    <p class="authors" id="authors"></p>
+    <p class="affiliations" id="affiliations"></p>
+
+    <div class="links" aria-label="Project resources">
+      <a class="pill" data-resource="paper" href="#" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.8H8V12zm0 4h8v1.8H8V16zm0-8h4v1.8H8V8z"/></svg>
+        Paper
+      </a>
+      <span class="pill pending" data-pending="paper" aria-disabled="true">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.8H8V12zm0 4h8v1.8H8V16zm0-8h4v1.8H8V8z"/></svg>
+        Paper<em>arXiv soon</em>
+      </span>
+
+      <a class="pill" data-resource="code" href="https://github.com/hanyangyu1021/Steer-S1" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        Code
+      </a>
+
+      <button class="pill pill-accent" type="button" data-film-open>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        Demo Video
+      </button>
+
+      <a class="pill" data-resource="model" href="#" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 13L2 10v4l10 5 10-5v-4l-10 5Z"/></svg>
+        Models
+      </a>
+      <span class="pill pending" data-pending="model" aria-disabled="true">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 13L2 10v4l10 5 10-5v-4l-10 5Z"/></svg>
+        Models<em>soon</em>
+      </span>
+    </div>
+  </div>
+
+  <!-- 5-Card Headline KPI Strip matching Video Finale -->
+  <div class="wrap">
+    <div class="kpi-strip" id="kpi-strip" aria-label="Key highlights"></div>
+  </div>
+
+  <!-- Figure 1 Teaser -->
+  <div class="wrap hero-figure">
+    <div class="idea-box">
+      <figure class="teaser">
+        <button class="figure-button" data-zoom="assets/images/teaser.webp" aria-label="Enlarge Figure 1">
+          <img src="assets/images/teaser.webp" width="2400" height="726" fetchpriority="high" alt="Figure 1: Steer-S1 bridges frontier VLMs (System 2) and World-Action Models (System 1) through 6.5K-hour SteerData pretraining and unified language, bounding box, and 2D trajectory guidance.">
+        </button>
+      </figure>
+    </div>
+    <p class="tldr">
+      <b>Steer-S1</b> learns both autonomous manipulation competence and visual steerability through large-scale pretraining on <b>6,506 hours of SteerData</b>. Guided by <b>subtasks (What)</b>, <b>target boxes (Which)</b>, and <b>2D trajectories (How)</b>, it executes fine motor control independently or under a frontier VLM (System 2) with <b>&gt;96% fewer tokens</b> and up to <b>22&times; faster</b> execution than direct VLM control.
+    </p>
+  </div>
+</header>
+
+<!-- ============================================================ METHOD: 3-TAB INTERACTIVE STAGE -->
+<section class="sec band" id="method">
+  <header class="wrap-copy sec-head">
+    <p class="eyebrow">Method</p>
+    <h2 class="hx-2">SteerData, Guidance Progress Modeling &amp; Two-System Control</h2>
+    <p class="lede">One unified image-space guidance interface connects 6.5K-hour pretraining and closed-loop deployment—explore each stage directly in the dark-space canvas.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="stage-shell" id="method-stage">
+      <div class="stage-bar">
+        <div class="stage-tabs" role="tablist" aria-label="Method stages" id="method-tabs"></div>
+        <div class="stage-bar-right">
+          <span class="stage-badge" id="method-badge"></span>
+          <button class="stage-play" id="method-toggle" type="button" aria-label="Pause stage animation">
+            <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg>
+            <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-viewport">
+        <video id="method-video" muted loop playsinline preload="metadata" aria-label="Method stage visualization"></video>
+        <div class="stage-prog-track" aria-hidden="true"><i id="method-prog"></i></div>
+      </div>
+
+      <div class="stage-caption" aria-live="polite">
+        <div class="stage-caption-main">
+          <h3 id="method-title"></h3>
+          <p id="method-desc"></p>
+        </div>
+        <div class="stage-pills" id="method-pills"></div>
+      </div>
+    </div>
+
+    <!-- SteerData Composition Bar -->
+    <div class="data-card reveal">
+      <div class="data-card-head">
+        <div>
+          <span class="kicker">SteerData Composition</span>
+          <h3>700K Episodes · 6,506 Hours Across 6 Heterogeneous Sources</h3>
+        </div>
+        <span class="mono-tag">Canonical TCP Action Space</span>
+      </div>
+      <div class="data-bar" id="steerdata-bar" role="img" aria-label="SteerData hours distribution across six datasets"></div>
+      <div class="data-legend" id="steerdata-legend"></div>
+    </div>
+
+    <!-- Paper Architecture & GPM Figures (Zoomable) -->
+    <div class="fig-grid reveal">
+      <figure class="fig-card">
+        <button class="figure-button" data-zoom="assets/images/overall.webp" aria-label="Enlarge architecture diagram">
+          <img src="assets/images/overall.webp" loading="lazy" alt="Steer-S1 Mixture-of-Transformers architecture for Steerability Pretraining and Two-System Inference">
+        </button>
+        <figcaption>
+          <strong>Architecture &amp; Two-System Loop.</strong> Wan2.2-TI2V-5B video expert coupled with an action expert via mixed attention, trained jointly with flow matching.
+        </figcaption>
+      </figure>
+      <figure class="fig-card">
+        <button class="figure-button" data-zoom="assets/images/gpm.webp" aria-label="Enlarge Guidance Progress Modeling diagram">
+          <img src="assets/images/gpm.webp" loading="lazy" alt="Guidance Progress Modeling showing tracked bounding boxes and remaining trajectory suffixes in predicted future frames">
+        </button>
+        <figcaption>
+          <strong>Guidance Progress Modeling (GPM).</strong> Predicted future frames track target boxes and show only the remaining trajectory suffix, supervising execution progress without an extra head.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FULL DEMO VIDEO -->
+<section class="sec" id="video">
+  <header class="wrap-copy sec-head">
+    <p class="eyebrow">Overview Video</p>
+    <h2 class="hx-2">Full Method Walkthrough &amp; Real-World Showcases</h2>
+    <p class="lede">2m 51s director's cut covering Direct VLM vs. Steer-S1, SteerData, GPM, simulation benchmarks, standalone manipulation, reasoning, and one-shot in-context learning.</p>
+  </header>
+  <div class="wrap">
+    <div class="frame" id="overview-frame">
+      <div class="overview" id="overview-player">
+        <video id="overview-video" controls playsinline preload="metadata" poster="assets/videos/overview.webp" aria-label="Steer-S1 full demo video">
+          <source src="assets/videos/overview.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="chapter-bar" id="chapter-bar" aria-label="Jump to video chapter"></div>
+  </div>
+</section>
+
+<!-- ============================================================ SIMULATION & EFFICIENCY RESULTS -->
+<section class="sec band" id="results">
+  <header class="wrap-copy sec-head">
+    <p class="eyebrow">Simulation &amp; Efficiency</p>
+    <h2 class="hx-2">Higher Success, Stronger Generalization, 22&times; Faster</h2>
+    <p class="lede">Guidance barely changes clean scenes (90.4% &rarr; 90.8%) but boosts randomized RoboTwin-C2R by <b>+13.8 pp</b>. Delegating motor control to Steer-S1 makes frontier VLMs both more accurate and drastically cheaper.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="bench-grid" id="bench-grid"></div>
+
+    <!-- Direct VLM Control vs Steer-S1 Interactive Showdown Card -->
+    <div class="vlm-card reveal" id="vlm-card">
+      <div class="vlm-head">
+        <div>
+          <span class="kicker">Direct VLM Control vs. Steer-S1 (S2+S1)</span>
+          <h3>RoboDojo 10-Task Efficiency Showdown</h3>
+          <p id="vlm-note"></p>
+        </div>
+        <div class="segmented" role="group" aria-label="Select System 2 VLM" id="vlm-switch">
+          <button type="button" data-vlm="terra" class="is-active" aria-pressed="true">GPT-6.1 Terra</button>
+          <button type="button" data-vlm="astra" aria-pressed="false">GPT-6 Astra</button>
+        </div>
+      </div>
+      <div class="vlm-metrics" id="vlm-metrics"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ REAL WORLD XTRAINER2 -->
+<section class="sec" id="real-world">
+  <header class="wrap-copy sec-head">
+    <p class="eyebrow">Real World · XTrainer2</p>
+    <h2 class="hx-2">Manipulation, Embodied Reasoning &amp; One-Shot ICL</h2>
+    <p class="lede">Evaluated across 8 bimanual tasks on XTrainer2: 4 standalone manipulation tasks (Clean &amp; Hard), 2 reasoning-guided tasks, and 2 one-shot in-context learning tasks.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="player">
+      <div class="player-stage">
+        <div class="player-frame">
+          <video id="player-video" muted playsinline preload="metadata" aria-label="Real-world rollout"></video>
+        </div>
+        <div class="player-bar">
+          <div class="player-meta">
+            <div class="player-meta-top">
+              <p class="player-kicker" id="player-kicker"></p>
+              <span class="player-badge" id="player-badge" hidden></span>
+            </div>
+            <h3 id="player-title"></h3>
+            <p class="player-desc" id="player-desc"></p>
+          </div>
+          <button class="player-toggle" id="player-toggle" type="button" aria-label="Pause video">
+            <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg>
+            <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="rw-side" id="rw-side" aria-label="Real-world task groups and rollouts"></div>
+    </div>
+
+    <!-- Real-World Quantitative Results with Tab Switcher -->
+    <div class="rw-results reveal">
+      <div class="rw-copy">
+        <div class="segmented" role="group" aria-label="Real-world benchmark category" id="rw-tab-switch">
+          <button type="button" data-rw="manipulation" class="is-active" aria-pressed="true">Manipulation (S1)</button>
+          <button type="button" data-rw="reasoning" aria-pressed="false">Reasoning &amp; ICL (S2+S1)</button>
+        </div>
+        <h3 id="rw-chart-title"></h3>
+        <p id="rw-chart-desc"></p>
+        <div class="rw-delta" id="rw-deltas"></div>
+        <p class="rw-footnote" id="rw-footnote"></p>
+      </div>
+      <div class="rw-chart" id="rw-chart" aria-label="Real-world evaluation chart"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SCALING LAW & GPM ANALYSIS -->
+<section class="sec band" id="analysis">
+  <header class="wrap-copy sec-head">
+    <p class="eyebrow">Scaling &amp; Mechanism</p>
+    <h2 class="hx-2">Steerability Scales Steeply &amp; Focuses Action Attention</h2>
+    <p class="lede">Scaling SteerData from 750 to 6,500 hours drives a <b>+55 pp</b> downstream leap (vs. +11 pp for vanilla WAM), while GPM sharpens action-query attention directly onto spatial guidance.</p>
+  </header>
+
+  <div class="wrap">
+    <!-- 1. Interactive Scaling Law Chart -->
+    <div class="analysis-card reveal">
+      <div class="analysis-head">
+        <div>
+          <span class="kicker">Hypothesis H4 · Pretraining Scaling Law</span>
+          <h3>Steerable Pretraining vs. Vanilla WAM (750h &rarr; 6.5K h)</h3>
+          <p>Downstream success on randomized RoboTwin 2.0 C2R tasks under identical adaptation budgets. Hover or tap any scale checkpoint.</p>
+        </div>
+        <div class="scale-readout" id="scale-readout">
+          <span class="sr-hours">6.5K hours</span>
+          <strong class="sr-gap">+41 pp gap</strong>
+          <span class="sr-detail">Steer-S1 80% vs Vanilla 39%</span>
+        </div>
+      </div>
+      <div class="svg-stage" id="scaling-chart"></div>
+    </div>
+
+    <!-- 2. Interactive GPM Attention Lens + Quantitative Dumbbell Charts -->
+    <div class="gpm-grid reveal">
+      <div class="analysis-card gpm-lens-card">
+        <div class="analysis-head compact">
+          <div>
+            <span class="kicker">GPM Attention Map · Layers 5–10</span>
+            <h3>Action Attention on Visual Prompts</h3>
+            <p>Drag the divider to compare action-query attention without GPM (Raw RGB) vs. with GPM, or inspect the difference map.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Comparison right layer" id="lens-mode-switch">
+            <button type="button" data-right="gpm" class="is-active" aria-pressed="true">RGB + GPM</button>
+            <button type="button" data-right="diff" aria-pressed="false">Diff Map</button>
+          </div>
+        </div>
+
+        <figure class="lens" id="gpm-lens">
+          <div class="lens-stage">
+            <img class="lens-img-base" src="assets/images/attn-raw.webp" alt="Action attention map trained on raw RGB frames">
+            <div class="lens-clip" id="lens-clip">
+              <img class="lens-img-over" id="lens-over-img" src="assets/images/attn-gpm.webp" alt="Action attention map trained with Guidance Progress Modeling">
+            </div>
+            <span class="lens-tag lens-tag-l">Raw RGB (71% SR)</span>
+            <span class="lens-tag lens-tag-r" id="lens-right-tag">RGB + GPM (80% SR)</span>
+            <div class="lens-handle" id="lens-handle" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+            </div>
+            <input class="lens-range" id="lens-range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Divider position between Raw RGB and GPM attention maps">
+          </div>
+          <figcaption>GPM lifts downstream success from <b>71% &rarr; 80% (+9 pp)</b> by concentrating action-query attention directly onto the guided target box and trajectory.</figcaption>
+        </figure>
+      </div>
+
+      <div class="analysis-card gpm-chart-card">
+        <div class="analysis-head compact">
+          <div>
+            <span class="kicker">GPM Quantitative Effect</span>
+            <h3 id="gpm-metric-title">Attention Lift on Guidance</h3>
+            <p id="gpm-metric-desc">Ratio of action-query attention mass on guided regions with vs. without guidance across 8 tasks (higher is better).</p>
+          </div>
+          <div class="segmented" role="group" aria-label="GPM metric" id="gpm-metric-switch">
+            <button type="button" data-gpm="attn" class="is-active" aria-pressed="true">Attention Lift &uarr;</button>
+            <button type="button" data-gpm="traj" aria-pressed="false">Traj. Error &darr;</button>
+          </div>
+        </div>
+        <div class="svg-stage" id="gpm-chart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ BIBTEX -->
+<section class="sec" id="citation">
+  <header class="wrap-copy sec-head">
+    <p class="eyebrow">Citation</p>
+    <h2 class="hx-2">BibTeX</h2>
+  </header>
+  <div class="wrap-mid">
+    <div class="cite-block reveal">
+      <div class="cite-top">
+        <span>@article{yu2026steers1}</span>
+        <button id="copy-citation" type="button">Copy BibTeX</button>
+      </div>
+      <pre><code id="citation-code"></code></pre>
+      <p id="copy-status" class="copy-status" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================ FOOTER -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" href="#top"><i class="wm-dot" aria-hidden="true"></i>Steer-S1</a>
+    <span>&copy; <span id="copyright-year">2026</span> Steer-S1 Authors · HKUST &amp; Tencent Robotics X</span>
+  </div>
+</footer>
+
+<!-- ============================================================ FULLSCREEN FILM DIALOG -->
+<dialog class="film" id="film" aria-label="Steer-S1 full demo video">
+  <button class="film-x" type="button" aria-label="Close video">
+    <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg>
+  </button>
+  <div class="film-box" id="film-box"></div>
+</dialog>
+
+<!-- ============================================================ LIGHTBOX FIGURE DIALOG -->
+<dialog class="image-dialog" id="image-dialog" aria-label="Expanded research figure">
+  <button class="dialog-close" type="button" aria-label="Close expanded figure">Close &times;</button>
+  <img id="dialog-image" alt="Expanded Steer-S1 research figure">
+</dialog>
+
+</body>
+</html>
