@@ -251,7 +251,7 @@
         const p = Math.max(0, Math.min(1, (vh - top) / (vh * 0.85)));
         const isOv = g.id === 'overview-frame';
         const s0 = isOv ? 0.94 : 0.92;
-        const s1 = isOv ? Math.max(1, Math.min(1.06, (innerWidth - 36) / g.offsetWidth)) : 1;
+        const s1 = 1;
         g.style.transform = `scale(${(s0 + (s1 - s0) * p).toFixed(4)})`;
       });
     };
