@@ -13,7 +13,7 @@ window.STEER_CONTENT = {
     paper: '',
     code: 'https://github.com/hanyangyu1021/Steer-S1',
     video: 'https://youtu.be/6qsdo36M62k',
-    model: ''
+    model: 'https://www.modelscope.ai/models/hanyangyu1021/Steer-S1-ckpt'
   },
 
   authors: [
@@ -43,7 +43,7 @@ window.STEER_CONTENT = {
     {value: '6,506h', label: 'SteerData', sub: '700K episodes · 6 sources', tone: 'teal'},
     {value: '+55%', label: 'Scaling Gain', sub: '25% → 80% vs +11% vanilla', tone: 'cyan'},
     {value: '80.1%', label: 'RoboTwin 2.0', sub: '+13.8 pp C2R with System 2', tone: 'blue'},
-    {value: '85–100%', label: 'Real Reasoning & ICL', sub: '4 XTrainer2 tasks (S2+S1)', tone: 'teal'},
+    {value: '34.2 / 41.7', label: 'RoboDojo', sub: '34.24% SR · 41.67 progress', tone: 'teal'},
     {value: '22×', label: 'Faster · −96% Tokens', sub: 'vs Direct VLM Control', tone: 'amber'}
   ],
 
