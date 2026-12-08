@@ -42,7 +42,7 @@ window.STEER_CONTENT = {
   kpis: [
     {value: '6,506h', label: 'SteerData', sub: '700K episodes · 6 sources', tone: 'teal'},
     {value: '+55%', label: 'Scaling Gain', sub: '25% → 80% vs +11% vanilla', tone: 'cyan'},
-    {value: '80.1%', label: 'RoboTwin 2.0', sub: '+13.8 pp C2R with System 2', tone: 'blue'},
+    {value: '69.4%', label: 'RoboTwin C2R', sub: '55.6% → 69.4% (+13.8 pp)', tone: 'blue'},
     {value: '34.2 / 41.7', label: 'RoboDojo', sub: '34.24% SR · 41.67 progress', tone: 'teal'},
     {value: '22×', label: 'Faster · −96% Tokens', sub: 'vs Direct VLM Control', tone: 'amber'}
   ],
