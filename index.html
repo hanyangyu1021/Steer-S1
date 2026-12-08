@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261208-9">
+  <link rel="stylesheet" href="assets/style.css?v=20261208-12">
   <script defer src="assets/content.js?v=20261208-10"></script>
   <script defer src="assets/site.js?v=20261208-9"></script>
 </head>
@@ -172,9 +172,9 @@
       <div class="data-legend" id="steerdata-legend"></div>
     </div>
 
-    <!-- Paper Architecture & GPM Figures (Zoomable) -->
+    <!-- Paper Architecture, GPM & Post-Training Augmentation Figures (Zoomable) -->
     <div class="fig-grid reveal">
-      <figure class="fig-card">
+      <figure class="fig-card fig-card-full">
         <button class="figure-button" data-zoom="assets/images/overall.webp" aria-label="Enlarge architecture diagram">
           <img src="assets/images/overall.webp" loading="lazy" alt="Steer-S1 Mixture-of-Transformers architecture for Steerability Pretraining and Two-System Inference">
         </button>
@@ -182,14 +182,24 @@
           <strong>Architecture &amp; Two-System Loop.</strong> Wan2.2-TI2V-5B video expert coupled with an action expert via mixed attention, trained jointly with flow matching.
         </figcaption>
       </figure>
-      <figure class="fig-card">
-        <button class="figure-button" data-zoom="assets/images/gpm.webp" aria-label="Enlarge Guidance Progress Modeling diagram">
-          <img src="assets/images/gpm.webp" loading="lazy" alt="Guidance Progress Modeling showing tracked bounding boxes and remaining trajectory suffixes in predicted future frames">
-        </button>
-        <figcaption>
-          <strong>Guidance Progress Modeling (GPM).</strong> Predicted future frames track target boxes and show only the remaining trajectory suffix, supervising execution progress without an extra head.
-        </figcaption>
-      </figure>
+      <div class="fig-row-2">
+        <figure class="fig-card">
+          <button class="figure-button" data-zoom="assets/images/gpm.webp" aria-label="Enlarge Guidance Progress Modeling diagram">
+            <img src="assets/images/gpm.webp" loading="lazy" alt="Guidance Progress Modeling showing tracked bounding boxes and remaining trajectory suffixes in predicted future frames">
+          </button>
+          <figcaption>
+            <strong>Guidance Progress Modeling (GPM).</strong> Predicted future frames track target boxes and show only the remaining trajectory suffix, supervising execution progress without an extra head.
+          </figcaption>
+        </figure>
+        <figure class="fig-card">
+          <button class="figure-button" data-zoom="assets/images/posttrain-aug.webp" aria-label="Enlarge Post-Training Guidance Augmentation diagram">
+            <img src="assets/images/posttrain-aug.webp" loading="lazy" alt="Post-training guidance augmentations: original guidance, box jitter, sparse trajectory, and trajectory perturbation">
+          </button>
+          <figcaption>
+            <strong>Post-Training Guidance Augmentation.</strong> Box jitter, trajectory sparsification, and smooth perturbation bridge clean training annotations to coarse VLM-generated guidance (+19.0 pp).
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>

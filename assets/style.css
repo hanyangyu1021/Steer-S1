@@ -269,12 +269,14 @@ sub, sup { font-size: 0.72em; line-height: 0; }
   color: var(--teal);
 }
 .eyebrow-chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 7px 16px; border-radius: 999px;
-  background: var(--teal-soft);
-  border: 1px solid rgba(45, 212, 191, 0.35);
-  color: #99f6e4;
-  letter-spacing: 0.14em;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 28px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.18), rgba(45, 212, 191, 0.08));
+  border: 1px solid rgba(45, 212, 191, 0.48);
+  box-shadow: 0 0 28px rgba(45, 212, 191, 0.16);
+  color: #ccfbf1;
+  font: 700 clamp(18px, 2vw, 24px)/1.1 var(--display);
+  letter-spacing: 0.12em;
 }
 .hx, .hx-2 {
   margin: 0; font-family: var(--display); font-weight: 700;
@@ -587,6 +589,9 @@ a.author-name:hover { color: var(--teal); }
 /* Paper Figures Grid */
 .fig-grid {
   display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 24px;
+}
+.fig-row-2 {
+  display: grid; grid-template-columns: 1.91fr 1fr; gap: 22px; align-items: stretch;
 }
 .fig-card {
   margin: 0; padding: 16px; border-radius: var(--r);
@@ -1081,6 +1086,7 @@ dialog.film.is-closing { animation: film-out 0.26s var(--ease) both; }
 }
 @media (max-width: 960px) {
   .nav-links { display: none; }
+  .fig-row-2 { grid-template-columns: 1fr; }
   .player { grid-template-columns: 1fr; }
   .rw-results { grid-template-columns: 1fr; gap: 28px; padding: 26px; }
 }
