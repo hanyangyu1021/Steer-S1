@@ -56,8 +56,8 @@ window.STEER_CONTENT = {
       badge: '6,506 Hours · 700K Episodes',
       title: 'SteerData: 6.5K-Hour Cross-Embodiment Steerable Corpus',
       desc: 'Compiled from 6 heterogeneous sources (InternData-A1, DROID, XDOF, AgiBot World 2026, MimicGen, and self-collected demonstrations), aligned to a canonical TCP-centric action frame with subtask language (What), target bounding boxes (Which), and 2D end-effector trajectories (How).',
-      video: 'assets/videos/method-steerdata.mp4',
-      poster: 'assets/videos/method-steerdata.webp',
+      video: 'assets/videos/method-steerdata.mp4?v=14',
+      poster: 'assets/videos/method-steerdata.webp?v=14',
       pills: [
         {k: 'What', v: 'Subtask instruction'},
         {k: 'Which', v: 'Target bounding boxes'},
@@ -71,8 +71,8 @@ window.STEER_CONTENT = {
       badge: 'MoT + Flow Matching + GPM',
       title: 'Steerability Pretraining & Guidance Progress Modeling (GPM)',
       desc: 'Couples a Wan2.2-TI2V-5B video backbone with a dedicated action expert via mixed attention. GPM supervises guidance following by rendering tracked target boxes and only the remaining trajectory suffix in predicted future frames, while 30% independent guidance masking teaches one policy to operate both standalone and guided.',
-      video: 'assets/videos/method-training.mp4',
-      poster: 'assets/videos/method-training.webp',
+      video: 'assets/videos/method-training.mp4?v=14',
+      poster: 'assets/videos/method-training.webp?v=14',
       pills: [
         {k: 'Backbone', v: 'Wan2.2-TI2V-5B + Action Expert'},
         {k: 'Masking', v: 'p = 0.3 Box / Traj dropout'},
@@ -86,8 +86,8 @@ window.STEER_CONTENT = {
       badge: 'System 2 (VLM) + System 1 (~150ms)',
       title: 'Two-System Closed-Loop Execution (S1 Only & S2 + S1)',
       desc: 'Acts autonomously from task instructions alone as System 1 (~150 ms per action chunk). For reasoning, open-world generalization, or one-shot in-context learning, a frontier VLM (System 2) inspects observations, proposes updated subtasks, boxes, and 2D paths, and delegates precision motor control to Steer-S1.',
-      video: 'assets/videos/method-inference.mp4',
-      poster: 'assets/videos/method-inference.webp',
+      video: 'assets/videos/method-inference.mp4?v=14',
+      poster: 'assets/videos/method-inference.webp?v=14',
       pills: [
         {k: 'S1 Latency', v: '~150 ms / action chunk'},
         {k: 'S2 Role', v: 'Subtask + BBox + 2D path'},
@@ -101,8 +101,8 @@ window.STEER_CONTENT = {
       badge: 'RoboTwin 2.0 & RoboDojo',
       title: 'Generalization Across 50 RoboTwin 2.0 Tasks & RoboDojo',
       desc: 'Strong standalone manipulation on clean scenes (90.4% C2C) combined with a +13.8 pp jump on randomized RoboTwin C2R scenes (55.6% → 69.4%) under System 2 guidance, and the highest overall score (41.67) and success rate (34.24%) on RoboDojo.',
-      video: 'assets/videos/method-sim.mp4',
-      poster: 'assets/videos/method-sim.webp',
+      video: 'assets/videos/method-sim.mp4?v=14',
+      poster: 'assets/videos/method-sim.webp?v=14',
       pills: [
         {k: 'RoboTwin 2.0', v: '80.10% overall (50 tasks)'},
         {k: 'RoboDojo', v: '41.67 avg score · 34.24% SR'},
@@ -229,7 +229,7 @@ window.STEER_CONTENT = {
 
   rollouts: [
     {
-      src: 'assets/videos/real/showdown.mp4',
+      src: 'assets/videos/real/showdown.mp4?v=14',
       group: 'showdown',
       task: 'GPT as Policy vs. Steer-S1',
       condition: 'Tic-Tac-Toe Head-to-Head',
@@ -237,7 +237,7 @@ window.STEER_CONTENT = {
       desc: 'Direct VLM control fails to grasp after 5+ minutes at 24×; Steer-S1 completes 4/4 moves and wins in 58 seconds.'
     },
     {
-      src: 'assets/videos/real/pack-phone.mp4',
+      src: 'assets/videos/real/pack-phone.mp4?v=14',
       group: 'manipulation',
       task: 'Pack Phone',
       condition: 'Clean · Altered Lighting',
@@ -245,7 +245,7 @@ window.STEER_CONTENT = {
       desc: 'Bimanual pickup, box placement, and lid closing without guidance; outperforms OpenWAM-α (70.0%) and π0.5 (58.3%).'
     },
     {
-      src: 'assets/videos/real/stack-bowls.mp4',
+      src: 'assets/videos/real/stack-bowls.mp4?v=14',
       group: 'manipulation',
       task: 'Stack Bowls',
       condition: 'Clean · Distractor · Lighting',
@@ -253,7 +253,7 @@ window.STEER_CONTENT = {
       desc: '20/20 clean trials and 31/40 hard trials under distractors and colored lighting, beating OpenWAM-α and π0.5.'
     },
     {
-      src: 'assets/videos/real/transfer-pipette.mp4',
+      src: 'assets/videos/real/transfer-pipette.mp4?v=14',
       group: 'manipulation',
       task: 'Transfer Pipette',
       condition: 'Clean · Distractor',
@@ -261,7 +261,7 @@ window.STEER_CONTENT = {
       desc: 'Fine-grained precision transfer of a thin pipette into a rack despite visual distractors.'
     },
     {
-      src: 'assets/videos/real/flip-switch.mp4',
+      src: 'assets/videos/real/flip-switch.mp4?v=14',
       group: 'manipulation',
       task: 'Flip the Switch',
       condition: 'Clean · Distractor · Lighting',
@@ -269,7 +269,7 @@ window.STEER_CONTENT = {
       desc: 'Contact-rich power-strip switch actuation illuminating the connected smartphone.'
     },
     {
-      src: 'assets/videos/real/ttt-win.mp4',
+      src: 'assets/videos/real/ttt-win.mp4?v=14',
       group: 'reasoning',
       task: 'Tic-Tac-Toe · Win',
       condition: 'System 2 + System 1',
@@ -277,7 +277,7 @@ window.STEER_CONTENT = {
       desc: 'System 2 selects strategic moves from live board observations; Steer-S1 executes accurate piece placement to win 3-in-a-row.'
     },
     {
-      src: 'assets/videos/real/ttt-draw.mp4',
+      src: 'assets/videos/real/ttt-draw.mp4?v=14',
       group: 'reasoning',
       task: 'Tic-Tac-Toe · Draw',
       condition: 'System 2 + System 1',
@@ -285,7 +285,7 @@ window.STEER_CONTENT = {
       desc: 'Full multi-turn defensive rally against a human opponent with zero illegal placements.'
     },
     {
-      src: 'assets/videos/real/solve-act.mp4',
+      src: 'assets/videos/real/solve-act.mp4?v=14',
       group: 'reasoning',
       task: 'Solve and Act',
       condition: '48 − 9 = 39 · S2+S1',
@@ -293,7 +293,7 @@ window.STEER_CONTENT = {
       desc: 'System 2 solves the arithmetic equation on the table and guides Steer-S1 to place the missing digit tile.'
     },
     {
-      src: 'assets/videos/real/shuffled-layout.mp4',
+      src: 'assets/videos/real/shuffled-layout.mp4?v=14',
       group: 'icl',
       task: 'Shuffled Layout',
       condition: 'One-Shot Human Demo → Shuffled',
@@ -301,7 +301,7 @@ window.STEER_CONTENT = {
       desc: 'After a single human demonstration, both objects and boxes are rearranged; Steer-S1 recovers all 3/3 pairings.'
     },
     {
-      src: 'assets/videos/real/category-matching.mp4',
+      src: 'assets/videos/real/category-matching.mp4?v=14',
       group: 'icl',
       task: 'Category Matching',
       condition: 'One-Shot Semantic Generalization',

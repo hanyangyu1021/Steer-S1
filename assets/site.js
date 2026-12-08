@@ -144,7 +144,7 @@
     if (ytId) {
       filmBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0&playsinline=1&autoplay=1" title="Steer-S1 Full Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     } else {
-      filmBox.innerHTML = `<video src="assets/videos/overview.mp4" poster="assets/videos/overview.webp" controls autoplay playsinline></video>`;
+      filmBox.innerHTML = `<video src="assets/videos/overview.mp4?v=14" poster="assets/videos/overview.webp?v=14" controls autoplay playsinline></video>`;
     }
     film.classList.remove('is-closing');
     film.showModal();
@@ -486,7 +486,7 @@
       item.type = 'button';
       const thumb = el('span', 'pl-thumb');
       const img = el('img');
-      img.src = r.src.replace(/\.mp4$/, '.webp');
+      img.src = r.src.replace(/\.mp4(\?.*)?$/, '.webp$1');
       img.alt = ''; img.loading = 'lazy';
       thumb.append(img, el('i', 'pl-progress'));
       const text = el('span', 'pl-text');
@@ -528,7 +528,7 @@
     });
     rwVideo.loop = false;
     rwVideo.src = r.src;
-    rwVideo.poster = r.src.replace(/\.mp4$/, '.webp');
+    rwVideo.poster = r.src.replace(/\.mp4(\?.*)?$/, '.webp$1');
     $('#player-title').textContent = r.task;
     $('#player-kicker').textContent = r.condition;
     const badge = $('#player-badge');
