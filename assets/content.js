@@ -19,7 +19,7 @@ window.STEER_CONTENT = {
   authors: [
     {name: 'Hanyang Yu', url: 'https://hanyangyu1021.github.io/', affiliation: '1,2'},
     {name: 'Haitao Lin', url: 'https://hetolin.github.io/', affiliation: '2', note: '†'},
-    {name: 'Qijin She', affiliation: '1'},
+    {name: 'Qijin She', url: 'https://qijinshe.github.io/', affiliation: '1'},
     {name: 'Wun Lam Yeung', affiliation: '1'},
     {name: 'Yu Liu', affiliation: '3,2'},
     {name: 'Yutong Wang', affiliation: '1'},
