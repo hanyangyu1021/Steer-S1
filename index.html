@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261208-12">
-  <script defer src="assets/content.js?v=20261208-13"></script>
-  <script defer src="assets/site.js?v=20261208-9"></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261208-14">
+  <script defer src="assets/content.js?v=20261208-14"></script>
+  <script defer src="assets/site.js?v=20261208-14"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -247,6 +247,41 @@
         </div>
       </div>
       <div class="vlm-metrics" id="vlm-metrics"></div>
+    </div>
+
+    <!-- Counterfactual Visual Prompt Steering Showcase (4 Tasks) -->
+    <div class="steering-block reveal" id="steering">
+      <div class="steering-head">
+        <div>
+          <span class="kicker">Visual Prompt Steerability</span>
+          <h3>Same Initial Observation, Different Steered Future Rollouts</h3>
+          <p>Switch between 4 RoboDojo &amp; RoboTwin 2.0 tasks to compare unprompted vs. visually steered World-Action Model predictions side by side.</p>
+        </div>
+      </div>
+      <div class="stage-shell" id="steering-stage">
+        <div class="stage-bar">
+          <div class="stage-tabs" role="tablist" aria-label="Steering comparison tasks" id="steering-tabs"></div>
+          <div class="stage-bar-right">
+            <span class="stage-badge" id="steering-badge"></span>
+            <button class="stage-play" id="steering-toggle" type="button" aria-label="Pause steering comparison">
+              <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg>
+              <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-viewport">
+          <video id="steering-video" muted loop playsinline preload="metadata" aria-label="Counterfactual visual prompt steering comparison"></video>
+        </div>
+
+        <div class="stage-caption" aria-live="polite">
+          <div class="stage-caption-main">
+            <h3 id="steering-title"></h3>
+            <p id="steering-desc"></p>
+          </div>
+          <div class="stage-pills" id="steering-pills"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

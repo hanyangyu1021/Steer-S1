@@ -320,6 +320,62 @@
   }
   selectMethod(0, false);
 
+  /* ---------------------------------------------------------------- Visual Prompt Steering (4-Task Counterfactual Stage) */
+  const sShell = $('#steering-stage');
+  if (sShell && C.steeringDemos?.length) {
+    const sTabs = $('#steering-tabs');
+    const sVid = $('#steering-video');
+    const sToggle = $('#steering-toggle');
+    let sInView = false, sPaused = false;
+    const sButtons = C.steeringDemos.map((st, idx) => {
+      const b = el('button');
+      b.type = 'button';
+      b.role = 'tab';
+      b.dataset.accent = st.accent;
+      b.append(el('i'), document.createTextNode(st.tab));
+      b.addEventListener('click', () => { sPaused = false; selectSteering(idx, true); });
+      sTabs.append(b);
+      return b;
+    });
+    function syncSteeringBtn() {
+      sToggle.dataset.state = sVid.paused ? 'paused' : 'playing';
+      sToggle.setAttribute('aria-label', sVid.paused ? 'Play steering comparison' : 'Pause steering comparison');
+    }
+    function selectSteering(idx, autoplay) {
+      const st = C.steeringDemos[idx];
+      sShell.dataset.accent = st.accent;
+      sButtons.forEach((b, k) => { b.classList.toggle('is-active', k === idx); b.setAttribute('aria-selected', String(k === idx)); });
+      $('#steering-badge').textContent = st.badge;
+      $('#steering-title').textContent = st.title;
+      $('#steering-desc').textContent = st.desc;
+      const pillsWrap = $('#steering-pills');
+      pillsWrap.replaceChildren(...st.pills.map(p => {
+        const row = el('div', 'stage-pill-row');
+        row.append(el('span', '', p.k), el('strong', '', p.v));
+        return row;
+      }));
+      sVid.src = st.video;
+      sVid.poster = st.poster;
+      if ((autoplay || sInView) && !reduced && !sPaused) sVid.play().catch(() => {});
+      syncSteeringBtn();
+    }
+    sVid.addEventListener('play', syncSteeringBtn);
+    sVid.addEventListener('pause', syncSteeringBtn);
+    sToggle.addEventListener('click', () => {
+      if (sVid.paused) { sPaused = false; sInView = true; sVid.play().catch(() => {}); }
+      else { sPaused = true; sVid.pause(); }
+    });
+    sVid.addEventListener('click', () => sToggle.click());
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        sInView = e.isIntersecting;
+        if (sInView && !reduced && !sPaused) sVid.play().catch(() => {});
+        else sVid.pause();
+      }, {threshold: 0.25}).observe(sShell);
+    }
+    selectSteering(0, false);
+  }
+
   /* ---------------------------------------------------------------- SteerData Composition Bar */
   const sdBar = $('#steerdata-bar'), sdLeg = $('#steerdata-legend');
   (C.steerDataSources || []).forEach(src => {

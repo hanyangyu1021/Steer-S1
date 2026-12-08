@@ -199,6 +199,70 @@ window.STEER_CONTENT = {
     }
   },
 
+  // Counterfactual Visual Prompt Steering — 4-Task WAM Prediction Comparison (Dark-Space 1080p)
+  steeringDemos: [
+    {
+      key: 'classify',
+      tab: 'Classify Objects',
+      accent: 'teal',
+      badge: 'RoboDojo · 2×4 Counterfactual Grid',
+      title: 'Classify Objects: Steering Placement Across Three Colored Baskets',
+      desc: 'Starting from the exact same initial observation, swapping only the visual prompt (target bounding box + 2D trajectory) steers Steer-S1 to predict and execute placement into the White (Left), Blue (Middle), or Red (Right) basket instead of the default unprompted choice.',
+      video: 'assets/videos/steering/classify-objects.mp4',
+      poster: 'assets/videos/steering/classify-objects.webp',
+      pills: [
+        {k: 'Benchmark', v: 'RoboDojo (Bimanual)'},
+        {k: 'Conditions', v: 'No Prompt · White · Blue · Red'},
+        {k: 'Output', v: 'WAM Future Video + Actions'}
+      ]
+    },
+    {
+      key: 'arrange',
+      tab: 'Arrange Largest Number',
+      accent: 'cyan',
+      badge: 'RoboDojo · 2×4 Target Pad Grid',
+      title: 'Arrange Largest Number: Precision Steering Across Four Digit Pads',
+      desc: 'From identical initial tabletop layouts, pointing Steer-S1 to Pad 0, Pad 1, Pad 2, or Pad 3 yields four distinct, physically grounded future rollouts—precisely routing the grasped tile onto each designated target slot.',
+      video: 'assets/videos/steering/arrange-largest-number.mp4',
+      poster: 'assets/videos/steering/arrange-largest-number.webp',
+      pills: [
+        {k: 'Benchmark', v: 'RoboDojo (Precision)'},
+        {k: 'Conditions', v: 'Pad 0 · Pad 1 · Pad 2 · Pad 3'},
+        {k: 'Control', v: 'Same obs, 4 steered goals'}
+      ]
+    },
+    {
+      key: 'bottles',
+      tab: 'Pick Bottles',
+      accent: 'amber',
+      badge: 'RoboTwin 2.0 · 2×3 Object Selection',
+      title: 'Pick Dual & Diverse Bottles: Counterfactual Arm & Object Selection',
+      desc: 'In multi-object scenes with two bottles side by side, visual guidance cleanly overrides default grasping habits—steering the left or right arm to pick specifically Coke vs. Sprite, or Orange Bottle vs. Blue Bottle.',
+      video: 'assets/videos/steering/pick-bottles.mp4',
+      poster: 'assets/videos/steering/pick-bottles.webp',
+      pills: [
+        {k: 'Benchmark', v: 'RoboTwin 2.0'},
+        {k: 'Scene 1', v: 'No Prompt · Coke · Sprite'},
+        {k: 'Scene 2', v: 'No Prompt · Orange · Blue'}
+      ]
+    },
+    {
+      key: 'blocks',
+      tab: 'Blocks Ranking RGB',
+      accent: 'teal',
+      badge: 'RoboTwin 2.0 · 2×4 Color Steering',
+      title: 'Blocks Ranking RGB: Controllable Multi-Block Target Selection',
+      desc: 'Across randomized Red, Green, and Blue block layouts, Steer-S1 faithfully follows each visual prompt to grasp the designated Blue, Red, or Green block while maintaining tracked box progress in its predicted future video.',
+      video: 'assets/videos/steering/blocks-ranking-rgb.mp4',
+      poster: 'assets/videos/steering/blocks-ranking-rgb.webp',
+      pills: [
+        {k: 'Benchmark', v: 'RoboTwin 2.0'},
+        {k: 'Conditions', v: 'No Prompt · Blue · Red · Green'},
+        {k: 'GPM', v: 'Tracked boxes in future obs'}
+      ]
+    }
+  ],
+
   // Real-World XTrainer2 Evaluation — 4 Condition Groups & 10 Rollout Clips
   conditionGroups: [
     {

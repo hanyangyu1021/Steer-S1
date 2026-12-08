@@ -754,6 +754,12 @@ a.author-name:hover { color: var(--teal); }
 .vlm-head h3 { margin: 0 0 6px; font: 600 22px/1.2 var(--display); }
 .vlm-head p { margin: 0; font-size: 14.5px; color: var(--muted); max-width: 640px; }
 .vlm-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.steering-block { margin-top: 34px; }
+.steering-head {
+  margin-bottom: 18px; padding: 0 4px;
+}
+.steering-head h3 { margin: 0 0 6px; font: 600 22px/1.25 var(--display); color: var(--ink); }
+.steering-head p { margin: 0; font-size: 14.5px; color: var(--muted); max-width: 760px; }
 .vm-box {
   padding: 20px; border-radius: 18px;
   background: rgba(8, 12, 22, 0.72); border: 1px solid var(--line);
