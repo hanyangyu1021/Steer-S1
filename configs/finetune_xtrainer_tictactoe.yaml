@@ -1,0 +1,28 @@
+# Real-robot XTrainer2 Tic-Tac-Toe Steerability Post-training from a Steer-S1
+# pretrained checkpoint. Uses subtask prompts, "red game piece" + "target board cell"
+# bounding boxes, and 1-2 chunk trajectory horizons.
+defaults:
+  - train
+  - override /dataloader: xtrainer_tictactoe
+  - _self_
+
+dataloader:
+  traj_horizon_chunks: [1, 2]
+  visual_prompt:
+    append_guidance_text: true
+    guidance_replace_probability: 0.0
+
+training:
+  finetune_ckpt_path: ${oc.env:STEER_S1_PRETRAIN_CKPT,/path/to/steer_s1_pretrain_checkpoint}
+  resume_ckpt_path: null
+  learning_rate: 1.0e-4
+  num_epochs: 10
+  batch_size: 8
+  gradient_accumulation_steps: 1
+  save_steps: 500
+  keep_last_k_ckpts: 2
+  output_path: outputs/finetune_xtrainer_tictactoe
+
+project:
+  swanlab:
+    run_name: finetune_xtrainer_tictactoe

@@ -1,0 +1,49 @@
+# GPT-only direct-control policy. API credentials are read from environment
+# variables and must never be written into this file.
+policy_name: benchmarks.robotwin.gpt.direct
+task_name: adjust_bottle
+task_config: demo_clean
+ckpt_setting: gpt_direct
+seed: 0
+instruction_type: unseen
+action_type: ee
+test_num: 1
+
+# Codex-only GPT-Policy baseline; overrides to another model/effort are rejected.
+gpt_model: gpt-4o
+
+# Codex app-server with an Azure-compatible Responses endpoint.
+# Environment variables take precedence:
+#   CODEX_BIN, OPENAI_BASE_URL, GPT_DIRECT_LOG_DIR
+gpt_codex_bin: codex
+gpt_base_url: "https://api.openai.com/v1"
+gpt_reasoning_effort: medium
+gpt_log_dir: null
+gpt_timeout_s: 900
+gpt_step_timeout_s: 1200
+gpt_live_image_window: 8
+# Replay eight selected recent images after each thread refresh.
+gpt_visual_replay_images: 8
+gpt_max_retries: 2
+gpt_transport_retry_delays_s: [5, 15, 30]
+gpt_max_decisions: 200
+gpt_max_llm_calls: 60
+# Reuse the normal action response for a bounded stage-memory update.
+# 16 aligns with two 8-image context windows; no extra LLM call is made.
+gpt_summary_interval: 16
+gpt_history_tail: 12
+
+# Images sent to the API are resized copies; simulator observations are untouched.
+gpt_max_image_edge: 512
+gpt_jpeg_quality: 85
+# Successful adjust_bottle baseline uses the head and both wrist RGB views.
+gpt_include_wrist_cameras: true
+
+# Hard per-decision safety bounds for each arm.
+gpt_max_translation_m: 0.10
+gpt_max_rotation_rad: 0.5
+
+# Closed-loop executor: subdivide each GPT target and replan from measured EEF.
+gpt_exec_translation_m: 0.02
+gpt_exec_rotation_rad: 0.1
+gpt_max_exec_steps: 8

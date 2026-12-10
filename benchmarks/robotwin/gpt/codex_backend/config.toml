@@ -1,0 +1,31 @@
+# Documentation template only. Runtime writes a secret-free copy under the
+# GPT Direct log directory and injects OPENAI_API_KEY through an environment
+# backed `api-key` header.
+model_provider = "openai_compatible"
+model = "gpt-4o"
+model_reasoning_effort = "medium"
+model_reasoning_summary = "auto"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+web_search = "disabled"
+
+[shell_environment_policy]
+inherit = "all"
+exclude = ["OPENAI_API_KEY", "CODEX_API_KEY"]
+
+[analytics]
+enabled = false
+
+[model_providers.openai_compatible]
+name = "OpenAI-Compatible Responses Gateway"
+base_url = "https://api.openai.com/v1"
+wire_api = "responses"
+requires_openai_auth = false
+request_max_retries = 0
+stream_max_retries = 0
+stream_idle_timeout_ms = 300000
+env_http_headers = { "api-key" = "OPENAI_API_KEY" }
+
+[features]
+shell_tool = true
+view_image = true

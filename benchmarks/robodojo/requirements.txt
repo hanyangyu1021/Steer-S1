@@ -1,0 +1,3 @@
+# XPolicyLab protocol dependencies in addition to the OpenWAM environment.
+msgpack-numpy==0.4.8
+websockets==16.0

@@ -1,0 +1,45 @@
+policy_name: benchmarks.robotwin.gpt.visual_wam
+task_name: adjust_bottle
+task_config: demo_clean
+ckpt_setting: gpt_visual_wam
+seed: 0
+instruction_type: unseen
+action_type: ee
+# Must match the checkpoint's EEF frame. This gripper-phase ckpt is canonical.
+action_frame: canonical
+test_num: 1
+
+# Start the Steer-S1 server separately with a visual-prompt-trained checkpoint.
+wam_host: 127.0.0.1
+wam_port: 8848
+wam_timeout_s: 300
+# Execution only: reobserve after this many actions, or earlier if WAM's chunk ends.
+# GPT chooses the subtask trajectory's extent independently; no horizon is sent.
+chunk_size: 32
+wam_trajectory_fraction: 1.0
+# bbox_only retains GPT boxes but strips both trajectories before WAM inference.
+# traj_only retains GPT trajectories but strips all boxes before WAM inference.
+wam_prompt_mode: bbox_traj
+step_timeout_s: 1800
+
+# Credentials stay in OPENAI_API_KEY / OPENAI_BASE_URL.
+# auto: uses standard Chat Completions unless GPT_CODEX_AUTH_HOME is configured.
+# Explicit codex/responses/chat or GPT_BACKEND overrides automatic selection.
+gpt_backend: auto
+gpt_codex_bin: codex
+gpt_log_dir: null
+# Optional prompt snapshot for controlled evaluation comparisons.
+gpt_skill_root: null
+gpt_timeout_s: 900
+gpt_live_image_window: 8
+# Stateless Chat/Responses replay two previous front-view observations.
+gpt_visual_replay_images: 2
+# Each image costs ~1064 Gemini tokens regardless of pixel size or Chat "detail".
+# Recent guidance entries resent per call (~150 tokens each); 0 drops the memory block.
+gpt_history_window: 2
+# Optional W3C traceparent routing header via GPT_STICKY_ROUTING=trace|off (default off).
+# Retryable API errors wait 60 s per retry, so 10 retries ride out ~10 min proxy outages.
+gpt_max_retries: 10
+gpt_max_llm_calls: 60
+gpt_max_image_edge: 768
+gpt_jpeg_quality: 90

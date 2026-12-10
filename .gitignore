@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Experiment outputs
+outputs/
+logs/
+wandb/
+swanlab/
+runs/
+*.log
+
+# Checkpoints & data
+ckpt/
+checkpoints/
+*.ckpt
+*.pth
+*.pt
+data/
+datasets/
+*.h5
+*.hdf5
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

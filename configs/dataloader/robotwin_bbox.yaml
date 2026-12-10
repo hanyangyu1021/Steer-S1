@@ -1,0 +1,96 @@
+type: robotwin_bbox
+dataset_dir: ${oc.env:ROBOTWIN_BBOX_ROOT,/path/to/robotwin_clean_bbox}
+# Read demo_clean/instructions next to the HDF5 data; override for an external copy.
+# Text is encoded by OpenWAM; episode*_t5_seen.pt is not a dataloader input.
+instructions_root: null
+require_instructions: true
+# Train only: replace task text with front-view guidance when bbox/traj is sampled.
+text_dropout_probability: 0.3
+tasks: null
+
+action_mode: eef
+unify_action: true
+unify_action_map: ["0-9", "34-43"]
+unify_state_map: null
+normalize_mode: min-max
+
+num_frames: 33
+video_stride: 4
+window_stride: 1
+height: 384
+width: 320
+multiview: true
+# head_camera is the top/front view of this three-view canvas; front_camera is unused.
+camera_layout: [head_camera, left_camera, right_camera]
+target_camera: head_camera
+# Match XTrainer: front-view prompts by default; wrist views remain available.
+bbox_views: [head_camera]
+max_boxes_per_view: 5
+# Fixed trajectory capacity; all ten vertices remain valid before temporal masking.
+traj_num_waypoints: 10
+# RoboTwin get_*_tcp_pose: stored EE xyz + R(quaternion_wxyz) @ [0.12, 0, 0].
+# Track the gripper-center TCP, rather than the EE origin behind the fingers.
+# Set [0, 0, 0] only to reproduce the old visual trajectory.
+traj_tcp_offset_m: [0.12, 0.0, 0.0]
+# Sample one local offset per arm/clip, then rotate it with every future pose.
+# Half the clips keep the exact TCP; validation and previews keep it fixed.
+traj_tcp_augmentation:
+  enabled: true
+  probability: 0.5
+  max_delta_m: [0.02, 0.005, 0.005]
+# Train: trajectory spans uniform(min, max) * num_frames future frames; eval uses max.
+traj_horizon_chunks: [1, 3]
+
+# Shared XTrainer coordinate augmentation, sampled once per clip.
+spatial_condition_augment: true
+bbox_jitter_fraction: 0.05
+point_jitter_fraction: 0.05
+traj_keypoint_range: [4, 6]
+# Every augmented train clip keeps traj_keypoint_range vertices.
+traj_keypoint_probability: 1.0
+traj_noise_range: [0.01, 0.02]
+# smooth uses up to four interpolated noise controls; independent perturbs every vertex.
+traj_noise_mode: smooth
+# Vertices keep the corners of the projected path (Douglas-Peucker);
+# arc_length spaces them evenly and can cut corners.
+traj_vertex_mode: douglas_peucker
+# Long horizons favor more vertices: count = min + Binomial(max - min, 0.15 + 0.7 t),
+# t = horizon frames scaled from traj_horizon_chunks min to max.
+traj_keypoints_follow_horizon: true
+
+# Train-only: redraw each window start within its episode, favoring windows
+# whose actions cover gripper open/close transitions (VPP2 core_score). Loss
+# and per-episode mass are unchanged; density is in [1 - mixture, max_density_ratio].
+gripper_phase_sampling:
+  enabled: true
+  mixture: 0.3
+  max_density_ratio: 3.0
+
+# 0 = every episode trains. When > 0, whole episodes are held out so frames
+# from one demonstration do not enter both splits.
+val_fraction: 0.0
+split_seed: 42
+
+visual_prompt:
+  enabled: true
+  spatial_weights: {none: 0.3, bbox: 0.7, point: 0.0}
+  trajectory_probability: 0.7
+  bbox_colors: ["#ff3030", "#ff3030", "#ff3030"]
+  point_colors: ["#ff3030", "#00ff66", "#00aaff"]
+  trajectory_colors: ["#00e5ff", "#ff9d00"]
+  bbox_line_width: 2
+  # Bold trajectory, faint halo, start circle and yellow target square.
+  line_width: 4
+  point_radius: 4
+  post_render_augmentation:
+    probability: 0.5
+    crop_ratio: 0.85
+    rotation_degrees: 5.0
+
+color_jitter:
+  enabled: true
+  probability: 0.8
+  brightness: 0.15
+  contrast: 0.15
+  saturation: 0.15
+  hue: 0.02

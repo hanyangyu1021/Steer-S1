@@ -1,0 +1,1412 @@
+{
+ "description": "InternData-A1 episodes excluded by openwam on top of each bucket's meta/excluded_episodes.json. Keys are bucket paths relative to the by-embodiment root.",
+ "criterion": "genie1: any states/actions/master_actions gripper position episode max > 1.25 or min < -0.25 (full-open stroke 1.0), from meta/episodes stats",
+ "buckets": {
+  "genie1/basic_tasks/scan_qrcode_part1": [
+   146,
+   244,
+   304,
+   336,
+   357,
+   431,
+   566,
+   601,
+   688,
+   847,
+   909,
+   1102,
+   1104,
+   1124,
+   1158,
+   1397,
+   1407,
+   1420,
+   1439,
+   1487,
+   1500,
+   1501,
+   1505,
+   1617,
+   1626,
+   1708,
+   1785,
+   1852,
+   1865,
+   1930
+  ],
+  "genie1/basic_tasks/scan_qrcode_part2": [
+   87,
+   508,
+   554,
+   557,
+   568,
+   626,
+   630,
+   663,
+   683,
+   751,
+   799,
+   928,
+   1002,
+   1016,
+   1386,
+   1436,
+   1448
+  ],
+  "genie1/basic_tasks/store_the_eggs_part1": [
+   166,
+   195,
+   204,
+   284,
+   374,
+   377,
+   398,
+   410,
+   563,
+   591,
+   600,
+   608,
+   626,
+   728,
+   775,
+   782,
+   786,
+   811,
+   827,
+   829,
+   839,
+   899,
+   952,
+   968,
+   985,
+   989,
+   1046,
+   1054,
+   1064,
+   1075,
+   1083,
+   1104,
+   1108,
+   1130,
+   1138,
+   1216,
+   1220,
+   1254,
+   1327,
+   1360,
+   1361,
+   1379,
+   1432,
+   1440,
+   1464,
+   1474,
+   1489,
+   1490,
+   1515,
+   1527,
+   1532,
+   1576,
+   1612,
+   1615,
+   1640,
+   1650,
+   1715,
+   1724,
+   1725,
+   1759,
+   1844,
+   1848,
+   1857,
+   1864,
+   1877,
+   1900,
+   1904,
+   1944,
+   1956,
+   1967,
+   1990,
+   2007,
+   2010,
+   2015
+  ],
+  "genie1/basic_tasks/store_the_eggs_part2": [
+   5,
+   10,
+   56,
+   156,
+   174,
+   178,
+   188,
+   205,
+   287,
+   290,
+   303,
+   381,
+   421,
+   467,
+   526,
+   597,
+   602,
+   614,
+   627,
+   652,
+   675,
+   734,
+   748,
+   800,
+   801,
+   810,
+   866,
+   897,
+   902,
+   904,
+   924,
+   927,
+   974,
+   978,
+   1012,
+   1043,
+   1046,
+   1071,
+   1106,
+   1109,
+   1119,
+   1122,
+   1142,
+   1154,
+   1162,
+   1173,
+   1198,
+   1212,
+   1238,
+   1266,
+   1295,
+   1329,
+   1345,
+   1348,
+   1374,
+   1408,
+   1492,
+   1540,
+   1562,
+   1585,
+   1600,
+   1656,
+   1661,
+   1673,
+   1677,
+   1678,
+   1733,
+   1743,
+   1758,
+   1772,
+   1854,
+   1855,
+   1906,
+   1907,
+   1945,
+   1952,
+   1979,
+   1983,
+   2004,
+   2054,
+   2094,
+   2114,
+   2165,
+   2182,
+   2184
+  ],
+  "genie1/basic_tasks/take_shelf_items_to_cart_left_arm_part1": [
+   1082
+  ],
+  "genie1/basic_tasks/take_shelf_items_to_cart_left_arm_part2": [
+   54,
+   94,
+   318,
+   347,
+   712,
+   927,
+   1401
+  ],
+  "genie1/basic_tasks/take_shelf_items_to_cart_right_arm_part1": [
+   3,
+   30,
+   48,
+   63,
+   92,
+   96,
+   131,
+   176,
+   185,
+   205,
+   217,
+   224,
+   293,
+   310,
+   316,
+   323,
+   345,
+   447,
+   470,
+   472,
+   496,
+   532,
+   544,
+   595,
+   607,
+   618,
+   624,
+   637,
+   656,
+   689,
+   727,
+   762,
+   765,
+   781,
+   798,
+   819,
+   892,
+   917,
+   927,
+   1014,
+   1085,
+   1118,
+   1122,
+   1270,
+   1294,
+   1304,
+   1368
+  ],
+  "genie1/basic_tasks/take_shelf_items_to_cart_right_arm_part2": [
+   1,
+   58,
+   126,
+   139,
+   199,
+   252,
+   258,
+   287,
+   298,
+   350,
+   423,
+   433,
+   455,
+   466,
+   478,
+   531,
+   548,
+   583,
+   591,
+   612,
+   654,
+   658,
+   683,
+   731,
+   735,
+   786,
+   810,
+   888,
+   892,
+   927,
+   953,
+   958,
+   988,
+   1117,
+   1119,
+   1123,
+   1151,
+   1164,
+   1237,
+   1238,
+   1309,
+   1335,
+   1389,
+   1404,
+   1415,
+   1423,
+   1439,
+   1463,
+   1467,
+   1494
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/omniobject3d-brush": [
+   60
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/omniobject3d-chicken_leg": [
+   9,
+   145,
+   161,
+   202
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/omniobject3d-flash_light": [
+   89,
+   129
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/omniobject3d-hair_dryer": [
+   148,
+   154
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/omniobject3d-hammer": [
+   212
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/omniobject3d-knife": [
+   15,
+   74,
+   92,
+   191,
+   257
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/omniobject3d-table_tennis_bat": [
+   22
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/omniobject3d-tooth_brush": [
+   42
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/pan": [
+   19,
+   42,
+   43,
+   62,
+   69,
+   86,
+   90,
+   94,
+   110,
+   121,
+   135,
+   140,
+   141,
+   150,
+   157,
+   167,
+   173,
+   174,
+   178,
+   186,
+   188,
+   198
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/phocal-red_wine_glass": [
+   38,
+   58,
+   62,
+   75,
+   83,
+   114,
+   118,
+   123,
+   156,
+   172,
+   222,
+   242,
+   285,
+   287
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_left_arm/teapot": [
+   48,
+   64
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/cup": [
+   6
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/kettle": [
+   49
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/omniobject3d-brush": [
+   9
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/omniobject3d-chicken_leg": [
+   116
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/omniobject3d-flash_light": [
+   36,
+   150,
+   291
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/omniobject3d-hair_dryer": [
+   43,
+   95,
+   108,
+   135,
+   142,
+   204,
+   229
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/omniobject3d-hammer": [
+   59,
+   107,
+   295
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/omniobject3d-knife": [
+   66,
+   127,
+   134,
+   179,
+   208,
+   255,
+   256,
+   257
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/omniobject3d-tooth_brush": [
+   53,
+   67,
+   75,
+   86
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/pan": [
+   42,
+   48,
+   57,
+   205,
+   219,
+   229,
+   237,
+   241,
+   245,
+   252,
+   274,
+   309,
+   340,
+   349,
+   358,
+   361,
+   457
+  ],
+  "genie1/pick_and_place_tasks/grasp_functional_part_right_arm/phocal-red_wine_glass": [
+   31,
+   33,
+   34,
+   55,
+   65,
+   84,
+   90,
+   127,
+   128,
+   146,
+   160
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-ball": [
+   33,
+   48,
+   53,
+   80
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-bamboo_shoots": [
+   35,
+   38
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-banana": [
+   5
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-battery": [
+   12,
+   87,
+   125,
+   155
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-bottle": [
+   2,
+   17
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-bowl": [
+   10,
+   17,
+   25,
+   46,
+   49,
+   57,
+   76,
+   79
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-box": [
+   11,
+   16,
+   53,
+   63,
+   64
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-boxed_beverage": [
+   33
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-bread": [
+   31
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-cake": [
+   36,
+   64,
+   87
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-candle": [
+   19
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-chess": [
+   15
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-chili": [
+   32,
+   50
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-chinese_chess": [
+   14,
+   30,
+   36
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-clock": [
+   9
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-corn": [
+   21
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-dinosaur": [
+   6,
+   34
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-dish": [
+   16,
+   82
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-egg": [
+   39,
+   67
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-facial_cream": [
+   28,
+   37
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-garage_kit": [
+   52,
+   55
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-garlic": [
+   18,
+   66,
+   89
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-glasses": [
+   19
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-lemon": [
+   22,
+   45,
+   58,
+   121
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-lipstick": [
+   36,
+   42
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-lotus_root": [
+   18,
+   25,
+   45,
+   52
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-mangosteen": [
+   17,
+   64,
+   86,
+   89,
+   94
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-medicine_bottle": [
+   3,
+   49
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-mooncake": [
+   12,
+   45,
+   57,
+   77
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-mug": [
+   18
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-pastry": [
+   2,
+   19,
+   30,
+   71
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-peach": [
+   15,
+   52,
+   54,
+   56
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-pear": [
+   16,
+   18,
+   41,
+   45,
+   111,
+   116
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-pineapple": [
+   18,
+   30
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-pitaya": [
+   12,
+   54
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-pomegranate": [
+   21,
+   107
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-rubik_cube": [
+   8,
+   94,
+   113,
+   129
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-shampoo": [
+   13,
+   18
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-soap": [
+   16,
+   33
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-sweet_potato": [
+   7,
+   38
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-tape_measure": [
+   12,
+   119,
+   136,
+   151,
+   161
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-teapot": [
+   27,
+   29
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-timer": [
+   29
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-tomato": [
+   23,
+   29,
+   42,
+   90
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-toy_animals": [
+   6,
+   10,
+   16,
+   30
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-toy_bus": [
+   0
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-toy_motorcycle": [
+   30,
+   60,
+   64,
+   67,
+   86,
+   101
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-toy_plane": [
+   29
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-toy_plant": [
+   34,
+   35,
+   38,
+   56
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-toy_truck": [
+   9,
+   20,
+   25
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-watch": [
+   2,
+   10,
+   52,
+   54,
+   57
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/omniobject3d-whistle": [
+   15
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/phocal-can": [
+   12
+  ],
+  "genie1/pick_and_place_tasks/parallel_pick_and_place/real-camera": [
+   26
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/google_scan-box": [
+   10,
+   24
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/google_scan-handbag": [
+   9,
+   22
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/google_scan-hat": [
+   6
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-asparagus": [
+   21
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-bamboo_shoots": [
+   12
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-belt": [
+   21
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-bowl": [
+   5,
+   6
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-boxed_beverage": [
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-brush": [
+   16
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-cake": [
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-calculator": [
+   16
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-candle": [
+   21,
+   24
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-carrot": [
+   10
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-chess": [
+   6
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-chicken_leg": [
+   13,
+   25
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-chinese_chess": [
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-clock": [
+   1
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-corn": [
+   20
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-cucumber": [
+   12
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-egg_tart": [
+   10
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-eraser": [
+   4
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-garlic": [
+   3
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-glasses": [
+   14
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-hair_dryer": [
+   10
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-hamburger": [
+   7,
+   13,
+   26
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-hand_cream": [
+   0
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-knife": [
+   1
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-lipstick": [
+   15,
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-mangosteen": [
+   20
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-medicine_bottle": [
+   17
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-orange": [
+   6,
+   24
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-pastry": [
+   13
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-peach": [
+   21
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-pear": [
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-pomegranate": [
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-razor": [
+   0,
+   7
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-rubik_cube": [
+   14
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-shoe": [
+   18
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-shrimp": [
+   1
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-spanner": [
+   8,
+   30
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-starfish": [
+   7,
+   11,
+   14,
+   25
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-sweet_potato": [
+   6,
+   20,
+   23
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-table_tennis_bat": [
+   1
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-timer": [
+   27
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-tomato": [
+   14
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-tooth_brush": [
+   11
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-toy_boat": [
+   4
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-toy_car": [
+   16
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-toy_motorcycle": [
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-toy_plant": [
+   17,
+   21
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-toy_truck": [
+   21
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-umbrella": [
+   21
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-waffle": [
+   1,
+   3,
+   14
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/omniobject3d-watch": [
+   0,
+   19,
+   27
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/phocal-red_wine_glass": [
+   9
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part1/phocal-spoon": [
+   4
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/google_scan-book": [
+   3
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/google_scan-box": [
+   22
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/google_scan-handbag": [
+   0,
+   17,
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-bamboo_shoots": [
+   5,
+   14,
+   24
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-battery": [
+   23
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-bowl": [
+   13
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-bread": [
+   6
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-brush": [
+   29,
+   31
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-chess": [
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-chicken_leg": [
+   6
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-chili": [
+   17
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-corn": [
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-cucumber": [
+   1,
+   2
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-dinosaur": [
+   7
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-dish": [
+   0,
+   23
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-donut": [
+   25
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-dumpling": [
+   10
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-egg": [
+   6,
+   30
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-flash_light": [
+   17,
+   26,
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-garage_kit": [
+   14,
+   23
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-garlic": [
+   0
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-glasses_case": [
+   22,
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-hair_dryer": [
+   23
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-hamburger": [
+   6,
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-hammer": [
+   17,
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-hand_cream": [
+   14
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-hot_dog": [
+   0,
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-knife": [
+   3
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-lemon": [
+   24
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-lipstick": [
+   19
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-mangosteen": [
+   0,
+   29
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-mooncake": [
+   17,
+   22,
+   23,
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-mouse": [
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-onion": [
+   1,
+   8,
+   9
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-orange": [
+   7
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-pastry": [
+   8,
+   15,
+   20,
+   21,
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-pen": [
+   2
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-pitaya": [
+   14,
+   27
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-power_strip": [
+   3,
+   6
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-razor": [
+   8
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-remote_control": [
+   2
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-sausage": [
+   13,
+   14
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-shampoo": [
+   27
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-shoe": [
+   4,
+   26
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-starfish": [
+   8
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-sweet_potato": [
+   14,
+   19
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-tape_measure": [
+   10,
+   20
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-timer": [
+   17
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-tooth_brush": [
+   1
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-tooth_paste": [
+   14
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-toy_animals": [
+   2,
+   8,
+   11,
+   15
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-toy_boat": [
+   9
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-toy_bus": [
+   20,
+   21,
+   24
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-toy_car": [
+   6,
+   10,
+   26,
+   30
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-toy_motorcycle": [
+   7
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-toy_plane": [
+   3
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-toy_plant": [
+   28
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-toy_train": [
+   22
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-umbrella": [
+   24
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-waffle": [
+   5
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/omniobject3d-watch": [
+   0
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/phocal-can": [
+   18,
+   26
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/phocal-red_wine_glass": [
+   5
+  ],
+  "genie1/pick_and_place_tasks/pick_and_place_part2/real-camera": [
+   28
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/google_scan-box": [
+   73
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/google_scan-handbag": [
+   2,
+   48
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-ball": [
+   45
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-banana": [
+   86
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-belt": [
+   3
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-corn": [
+   26,
+   44
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-cup": [
+   15
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-eraser": [
+   11
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-facial_cream": [
+   39
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-hair_dryer": [
+   20
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-hamburger": [
+   28,
+   40,
+   97
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-hammer": [
+   73,
+   75
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-lotus_root": [
+   93
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-mangosteen": [
+   14
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-pastry": [
+   64
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-pitaya": [
+   24
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-pomegranate": [
+   2
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-power_strip": [
+   68
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-shrimp": [
+   66
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-table_tennis_bat": [
+   80
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-teapot": [
+   73
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-tomato": [
+   44
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-tooth_brush": [
+   51
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-toy_car": [
+   7
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/omniobject3d-watch": [
+   92
+  ],
+  "genie1/pick_and_place_tasks/single_pick_left_arm/phocal-spoon": [
+   132,
+   190
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/google_scan-handbag": [
+   71,
+   88,
+   93
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/google_scan-hat": [
+   42,
+   52
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-asparagus": [
+   89
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-battery": [
+   73
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-bottle": [
+   95
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-bowl": [
+   103
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-box": [
+   84
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-bread": [
+   66,
+   104
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-calculator": [
+   79,
+   85
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-chinese_chess": [
+   76
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-corn": [
+   47
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-cup": [
+   40
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-donut": [
+   95
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-facial_cream": [
+   57
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-garlic": [
+   12
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-glasses_case": [
+   10,
+   14
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-hair_dryer": [
+   53
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-hamburger": [
+   2
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-hammer": [
+   78
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-hand_cream": [
+   53
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-hot_dog": [
+   30
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-knife": [
+   80
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-mango": [
+   33
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-mangosteen": [
+   104
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-mouse": [
+   89
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-mug": [
+   63,
+   117
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-orange": [
+   6
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-pen": [
+   14,
+   101
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-pineapple": [
+   29
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-pitaya": [
+   48
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-pomegranate": [
+   3,
+   13,
+   43,
+   52
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-power_strip": [
+   94
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-sausage": [
+   41,
+   78,
+   102
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-shoe": [
+   72,
+   89
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-soap": [
+   35
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-starfish": [
+   13
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-sweet_potato": [
+   146
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-teapot": [
+   73
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-timer": [
+   68
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-toy_bus": [
+   100
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-toy_plant": [
+   78
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-umbrella": [
+   10,
+   34,
+   87
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-watch": [
+   59,
+   73
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/omniobject3d-whistle": [
+   65
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/phocal-can": [
+   8,
+   17
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/phocal-red_wine_glass": [
+   68,
+   84,
+   106,
+   137
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/phocal-spoon": [
+   71
+  ],
+  "genie1/pick_and_place_tasks/single_pick_right_arm/real-camera": [
+   61
+  ]
+ }
+}

@@ -1,0 +1,146 @@
+type: xtrainer
+dataset_dir: ${oc.env:XTRAINER_ROOT,/path/to/xtrainer_data}
+
+# null discovers every immediate task directory. Example restriction:
+# tasks: [bottles, bowls, mugs]
+tasks: null
+
+# observations/state_eep stores [xyz3, quaternion_xyzw4, gripper1] per arm.
+# The reader converts it to canonical EEF20 and uses next achieved EEF state as
+# the action target, then scatters left/right arms into OpenWAM's shared 80-D
+# action/proprio ontology. The misleading 14-D actions_eep joint field is not
+# used for model supervision.
+action_mode: eef
+unify_action: true
+unify_action_map: ["0-9", "34-43"]
+
+# A raw window has num_frames state/action steps. Video is sampled from that
+# window at video_stride; action supervision remains at the native 10 Hz.
+# As in the reference XTrainer loader, sampling starts one frame before the
+# first qpos deviation greater than 1e-2, so leading idle frames are skipped.
+num_frames: 33
+video_stride: 4
+# Native data is 10 Hz; use 5 Hz window anchors to reduce near-duplicate clips.
+window_stride: 2
+
+height: 384
+width: 320
+multiview: true
+camera_layout: [cam_high, cam_left_wrist, cam_right_wrist]
+# Normalize wrist optical orientation so both grippers point toward the top of
+# their canvas slots. Rotate bbox coordinates with the image when enabled.
+camera_rotations_degrees:
+  cam_high: 0
+  cam_left_wrist: 0
+  cam_right_wrist: 180
+target_camera: cam_high
+
+# Project each arm's path over 1-2.5 continuous 33-step chunks into the front view.
+# Action supervision remains one chunk. The D455i calibration is defined at
+# 640x480; state_eep stores [xyz, quaternion_xyzw, gripper] per arm. The
+# mirrored local-Y offsets center each arm between its fingers.
+emit_action_chunk_traj: true
+overlay_traj: false
+# Sample the polyline once over the complete horizon. Later frames
+# clip its elapsed prefix; future vertices stay fixed without temporal drift.
+# Fixed trajectory capacity; all twenty vertices remain valid before temporal masking.
+traj_num_waypoints: 20
+traj_tcp_offsets_m:
+  - [0.0, 0.02, 0.22]   # left
+  - [0.0, -0.02, 0.22]  # right
+traj_horizon_chunks: [1, 2.5]
+traj_colors: ["#00e5ff", "#ff9d00"]
+traj_width: 4
+# Legacy XTrainer pixel-noise path; disabled in favor of the shared normalized
+# spatial-condition augmentation below.
+traj_augmentation:
+  enabled: false
+  probability: 1.0
+  global_shift_std_px: 2.0
+  smooth_jitter_std_px: 5.0
+  max_abs_px: 10.0
+  min_waypoints: 5
+  max_waypoints: 10
+front_image_size: [640, 480]
+front_intrinsics: [385.901, 385.47, 323.026, 234.119]
+front_distortion: [-0.0561518, 0.0647715, 0.0007, 0.0, 0.0]
+front_camera_to_left_base:
+  - [0.09721961, -0.87908393, 0.46699426, -0.46982226]
+  - [-0.99193770, -0.04944933, 0.11350413, -0.59030950]
+  - [-0.07666365, -0.47428721, -0.87652045, 0.86726135]
+  - [0.0, 0.0, 0.0, 1.0]
+front_camera_to_right_base:
+  - [-0.01118903, 0.86250937, -0.50547409, 0.55399346]
+  - [0.99941605, 0.02846095, 0.02646237, -0.54383910]
+  - [0.03723179, -0.50478929, -0.86206388, 0.88715482]
+  - [0.0, 0.0, 0.0, 1.0]
+
+# Draw each frame's segmentation-derived box onto that same frame. Bbox and
+# trajectory overlays are independent: set either overlay switch false for
+# traj-only or bbox-only ablations. Both affect conditioning and target frames.
+overlay_bbox: false
+# Default to the front view only. Add cam_left_wrist/cam_right_wrist here to
+# enable their boxes later.
+bbox_views: [cam_high]
+bbox_colors: ["#ff3030", "#ff3030", "#ff3030"]
+bbox_width: 3
+bbox_padding: 2
+segmentation_mode: union
+
+# Point-VLA-style clip augmentation. Each view samples ONE translation and ONE
+# CutMix geometry, then reuses them across every video timestep. Bbox coordinates
+# move with the pixels, and camera slots never mix with one another.
+bbox_augmentation:
+  enabled: false
+  probability: 1.0
+  translation_prob: 0.5
+  translation_ratio: 0.08
+  translation_border: reflect  # reflect or white
+  cutmix_prob: 0.3
+  cutmix_min_ratio: 0.5
+  cutmix_max_ratio: 0.8
+
+# Shared coordinate augmentation with InternData/UMI.
+max_boxes_per_view: 5
+spatial_condition_augment: true
+bbox_jitter_fraction: 0.05
+point_jitter_fraction: 0.05
+traj_keypoint_range: [3, 5]
+# Keep the full projected path and exact geometry during pretraining.
+traj_keypoint_probability: 0.0
+traj_noise_range: [0.0, 0.0]
+
+# Point rendering is disabled; bbox and trajectory are each sampled at 70%,
+# independently of one another.
+visual_prompt:
+  enabled: true
+  spatial_weights: {none: 0.3, bbox: 0.7, point: 0.0}
+  trajectory_probability: 0.7
+  bbox_colors: ["#ff3030", "#ff3030", "#ff3030"]
+  point_colors: ["#ff3030", "#00ff66", "#00aaff"]
+  trajectory_colors: ["#00e5ff", "#ff9d00"]
+  bbox_line_width: 2
+  # Bold trajectory, faint halo, start circle and yellow target square.
+  line_width: 4
+  point_radius: 4
+  post_render_augmentation:
+    probability: 0.5
+    crop_ratio: 0.85
+    rotation_degrees: 5.0
+
+# The converted release has no canonical split. Keep all episodes by default;
+# set (for example) val_fraction=0.05 to make a deterministic episode split.
+val_fraction: 0.0
+split_seed: 42
+
+# Generated by scripts/pretrain/compute_eef_stats.sh xtrainer.
+normalize_mode: quantile
+normalization_stats_path: ${oc.env:XTRAINER_EEF_STATS,${oc.env:PWD}/.cache/eef_stats_canonical/xtrainer_eef20_stats.npy}
+
+color_jitter:
+  enabled: true
+  probability: 0.5
+  brightness: 0.15
+  contrast: 0.15
+  saturation: 0.15
+  hue: 0.02

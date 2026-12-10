@@ -1,0 +1,44 @@
+# Tic-tac-toe TAIROS v3 recordings (100 episodes) on the default XTrainer recipe.
+# Episodes are in xtrainer2_benchmark conventions from
+# scripts/convert_xtrainer_v3_to_xtrainer2_format.py (10 fps, 848x480 head crop, flange
+# pose per arm base, gripper width / 0.09, cam_right_wrist stored upside down so the
+# default 180 deg rotation puts both grippers at the bottom like the pretrain data).
+# Only the head-camera calibration and TCP offsets differ from xtrainer.yaml: this is
+# the xtrainer2 rig, so they come from xtrainer2.yaml.
+#
+# Prompts are the active subtask (meta.json); cam_high carries "red game piece" and
+# "target board cell" boxes (pick + place subtasks). Bbox and trajectory are each
+# drawn on 80% of train samples, sampled independently.
+defaults:
+  - xtrainer
+  - _self_
+
+dataset_dir: ${oc.env:XTRAINER_TICTACTOE_ROOT,/path/to/xtrainer_tictactoe}
+tasks: [tic_tac_toe]
+
+visual_prompt:
+  spatial_weights: {none: 0.2, bbox: 0.8, point: 0.0}
+  trajectory_probability: 0.8
+
+traj_tcp_offsets_m:
+  - [0.0, 0.02, 0.24]  # left
+  - [0.0, 0.0, 0.24]   # right
+front_image_size: [848, 480]
+front_intrinsics: [406.786, 406.617, 418.671, 232.814]
+front_distortion: [-0.02408488, 0.01882093, -0.00020444, -0.00007784, -0.00271023]
+front_camera_to_left_base:
+  - [0.01221596, -0.86055452, 0.50921183, -0.49004000]
+  - [-0.99992009, -0.00885581, 0.00902193, -0.51424630]
+  - [-0.00325437, -0.50928134, -0.86059394, 0.83783500]
+  - [0.0, 0.0, 0.0, 1.0]
+front_camera_to_right_base:
+  - [-0.01897023, 0.87151409, -0.49000339, 0.49334547]
+  - [0.99966445, 0.00788731, -0.02467323, -0.51951947]
+  - [-0.01763826, -0.49030703, -0.87137128, 0.84959556]
+  - [0.0, 0.0, 0.0, 1.0]
+
+# Generate with:
+#   python scripts/compute_normalization_stats.py --format xtrainer \
+#     --dataset-dir "$XTRAINER_TICTACTOE_ROOT" --tasks tic_tac_toe \
+#     --output "$XTRAINER_TICTACTOE_EEF_STATS"
+normalization_stats_path: ${oc.env:XTRAINER_TICTACTOE_EEF_STATS,${oc.env:PWD}/.cache/eef_stats_canonical/xtrainer2_tictactoe_eef20_stats.npy}

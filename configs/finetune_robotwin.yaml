@@ -1,0 +1,44 @@
+# 50-task RoboTwin 2.0 Steerability Post-training from a Steer-S1 pretrained checkpoint.
+# Every sample carries a bounding box and 2D end-effector trajectory with guidance
+# augmentations applied to the conditioning frame and clean, dense targets on future frames.
+defaults:
+  - train
+  - override /dataloader: robotwin_bbox
+  - _self_
+
+dataloader:
+  action_frame: canonical
+  text_dropout_probability: 0.0
+  traj_horizon_chunks: [1.5, 2.5]
+  traj_keypoint_range: [3, 5]
+  traj_keypoint_probability: 1.0
+  traj_noise_range: [0.01, 0.04]
+  traj_noise_mode: independent
+  traj_vertex_mode: arc_length
+  traj_keypoints_follow_horizon: false
+  gripper_phase_sampling:
+    enabled: false
+  visual_prompt:
+    bbox_trajectory_joint_probability: null
+    spatial_weights: {none: 0.0, bbox: 1.0, point: 0.0}
+    trajectory_probability: 1.0
+    append_guidance_text: true
+    guidance_replace_probability: 0.0
+  color_jitter:
+    enabled: true
+    probability: 0.7
+
+training:
+  finetune_ckpt_path: ${oc.env:STEER_S1_PRETRAIN_CKPT,/path/to/steer_s1_pretrain_checkpoint}
+  resume_ckpt_path: null
+  learning_rate: 1.0e-4
+  num_epochs: 6
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  save_steps: 1000
+  keep_last_k_ckpts: 2
+  output_path: outputs/finetune_robotwin
+
+project:
+  swanlab:
+    run_name: finetune_robotwin

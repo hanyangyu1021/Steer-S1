@@ -1,0 +1,82 @@
+# RoboDojo sim (arx_x5, all tasks) with SAM3 cam_head active-object boxes
+# and projected fingertip-TCP trajectory prompts.
+defaults:
+  - robodojo
+  - _self_
+
+type: robodojo_bbox
+dataset_dir: ${oc.env:ROBODOJO_ROOT,/path/to/RoboDojo_hdf5}
+# <bbox_root>/<task>/<embodiment>/annotations/episode_*.json; null = <dataset_dir>/sam3_dojo.
+# sam3_dojo_export: updated SAM3 boxes (incl. place_target), RGB-aligned; safe with RoboDojo_hdf5_synced.
+bbox_root: ${oc.env:ROBODOJO_BBOX_ROOT,/path/to/sam3_dojo_export}
+# Legacy text replacement; visual_prompt.append_guidance_text below owns the prompt text.
+text_dropout_probability: 0.0
+
+window_stride: 1
+
+# SAM3 boxes live in cam_head only. Single-object annotations give one active box per frame;
+# bimanual ones (sweep_blocks, swap_T, fill_pen_holder) give one box per object in an active
+# subtask, so a frame can carry several. This is only a cap.
+# active_object_and_place_target annotations add place-target boxes on placement subtasks.
+bbox_views: [cam_head]
+max_boxes_per_view: 5
+traj_num_waypoints: 10
+# state/*_ee_poses is link6; the canonical action TCP is 0.145 m along local +X.
+traj_tcp_offset_m: [0.145, 0.0, 0.0]
+traj_tcp_augmentation:
+  enabled: true
+  probability: 0.5
+  max_delta_m: [0.02, 0.005, 0.005]
+# Train: trajectory spans uniform(min, max) * num_frames future frames; eval uses max.
+traj_horizon_chunks: [1, 2]
+# If BOTH arms barely move in the next 32 action steps, shorten a sampled
+# multi-chunk horizon back to one chunk. Measure the unaugmented action TCP;
+# require both low path length and low maximum distance from the starting TCP
+# (not just the end-to-end distance).
+traj_low_motion:
+  enabled: true
+  max_path_length_m: 0.02
+  max_displacement_m: 0.01
+
+spatial_condition_augment: true
+bbox_jitter_fraction: 0.05
+point_jitter_fraction: 0.05
+traj_keypoint_range: [4, 6]
+traj_keypoint_probability: 1.0
+traj_noise_range: [0.01, 0.02]
+# Space vertices evenly along the projected path by arc length.
+# Sparse vertices can cut sharp corners when connected by straight lines.
+traj_vertex_mode: arc_length
+# Long horizons favor more vertices: count = min + Binomial(max - min, 0.15 + 0.7 t),
+# t = horizon frames scaled from traj_horizon_chunks min to max.
+traj_keypoints_follow_horizon: true
+
+# Train only: redraw windows within each episode toward gripper open/close events
+# (state/*_ee_joint_states); every episode keeps its total sampling mass.
+gripper_phase_sampling:
+  enabled: true
+  mixture: 0.1
+  max_density_ratio: 3.0
+
+# Tasks trained text-only: no bbox/trajectory is drawn and no guidance sentence is appended.
+visual_prompt_disabled_tasks: []
+# Optional per-task override of visual_prompt.bbox_trajectory_joint_probability.
+# Unspecified tasks keep the visual_prompt default. Example:
+# bbox_trajectory_joint_probability_by_task: {build_tower: 0.5, insert_key: 0.7}
+bbox_trajectory_joint_probability_by_task: {}
+
+visual_prompt:
+  enabled: true
+  append_guidance_text: true
+  spatial_weights: {none: 0.3, bbox: 0.7, point: 0.0}
+  trajectory_probability: 1.0
+  bbox_colors: ["#ff3030", "#ff3030", "#ff3030"]
+  point_colors: ["#ff3030", "#00ff66", "#00aaff"]
+  trajectory_colors: ["#00e5ff", "#ff9d00"]
+  bbox_line_width: 2
+  line_width: 4
+  point_radius: 4
+  post_render_augmentation:
+    probability: 0.5
+    crop_ratio: 0.85
+    rotation_degrees: 5.0

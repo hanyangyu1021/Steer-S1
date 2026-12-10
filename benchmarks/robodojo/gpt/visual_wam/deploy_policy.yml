@@ -1,0 +1,34 @@
+policy_name: gpt_visual_wam
+host: "0.0.0.0"
+port: 19000
+
+# Steerable WAM server started separately with --inference-mode sync.
+wam_host: "127.0.0.1"
+wam_port: 8848
+wam_timeout_s: 300
+chunk_size: 32
+wam_trajectory_fraction: 1.0
+# give_up is re-asked on the same image this many times per step, then the arms hold.
+max_give_ups: 3
+default_instruction: follow the instruction
+task_name: robodojo
+
+# Credentials stay in OPENAI_API_KEY / OPENAI_BASE_URL.
+# GPT_BACKEND, GPT_MODEL and GPT_REASONING_EFFORT override these where applicable.
+# VLM receives one 640x768 head+wrists T-shape; WAM keeps original camera streams.
+# T-shape bboxes/trajectories stay in full-image coordinates through WAM rendering.
+gpt_backend: auto
+gpt_codex_bin: codex
+gpt_log_dir: null
+gpt_timeout_s: 900
+gpt_live_image_window: 16
+# Chat/Responses replay the previous 8 observation composites.
+gpt_visual_replay_images: 8
+gpt_max_retries: 2
+gpt_max_llm_calls: 80
+gpt_max_image_edge: 768
+gpt_jpeg_quality: 90
+
+# Keep the XPolicyLab event loop able to pong while GPT is in a worker thread.
+ws_ping_interval_s: 20.0
+ws_ping_timeout_s: 120.0

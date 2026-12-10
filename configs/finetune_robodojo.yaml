@@ -1,0 +1,50 @@
+# RoboDojo Steerability Post-training from a Steer-S1 pretrained checkpoint.
+# Enables observation history (anchor + 7 past frames) and per-task joint bbox+trajectory
+# guidance rates. Global batch 512 (e.g., 16x8 GPUs x 4), 15 epochs, LR 1e-4.
+defaults:
+  - train
+  - override /dataloader: robodojo_bbox
+  - _self_
+
+model:
+  architecture:
+    correspondence_loss_weight: 0.0
+    correspondence_loss_layers: []
+
+dataloader:
+  history:
+    enabled: true
+  text_dropout_probability: 0.0
+  visual_prompt_disabled_tasks: []
+  # Per-task joint bbox+traj rate; unspecified tasks keep visual_prompt default (1.0).
+  bbox_trajectory_joint_probability_by_task:
+    build_tower: 0.5
+    press_by_number: 0.5
+    play_Xylophone: 0.5
+    swap_T: 0.5
+    fill_pen_holder: 0.7
+    insert_key: 0.7
+    insert_tubes: 0.7
+    pour_balls_into_vase: 0.7
+  visual_prompt:
+    bbox_trajectory_joint_probability: 1.0
+    append_guidance_text: true
+    guidance_replace_probability: 0.0
+    emit_correspondence_masks: false
+
+training:
+  finetune_ckpt_path: ${oc.env:STEER_S1_PRETRAIN_CKPT,/path/to/steer_s1_pretrain_checkpoint}
+  resume_ckpt_path: null
+  learning_rate: 1.0e-4
+  action_lr: 1.0e-4
+  num_epochs: 15
+  batch_size: 4
+  gradient_accumulation_steps: 1
+  save_steps: 5000
+  keep_last_k_ckpts: 2
+  save_full_states_for_resume: true
+  output_path: outputs/finetune_robodojo
+
+project:
+  swanlab:
+    run_name: finetune_robodojo
