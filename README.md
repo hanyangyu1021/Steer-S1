@@ -2,7 +2,7 @@
 
 # Steer-S1: Scaling World-Action Models via Steerability Pretraining
 
-<a href="#"><img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b.svg"></a> &nbsp;
+<a href="https://arxiv.org/pdf/2612.15277"><img src="https://img.shields.io/badge/arXiv-2612.15277-b31b1b.svg"></a> &nbsp;
 <a href="https://hanyangyu1021.github.io/Steer-S1"><img src="https://img.shields.io/badge/Project-Page-blue.svg"></a> &nbsp;
 <a href="https://youtu.be/6qsdo36M62k"><img src="https://img.shields.io/badge/YouTube-Demo-FF0000.svg?logo=youtube&logoColor=white"></a> &nbsp;
 <a href="https://huggingface.co/Hanyangyu/Steer-S1-ckpt"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-FFD21E.svg"></a> &nbsp;
@@ -49,7 +49,8 @@ Zeming Li<sup>1</sup>,
 
 ## News
 
-- **[2026.12.08] Steer-S1 Initial Release!** Code, [Project Page](https://hanyangyu1021.github.io/Steer-S1), [YouTube Demo](https://youtu.be/6qsdo36M62k), all three checkpoints (`Steer-S1-Pretrain`, `Steer-S1-RoboTwin-2.0`, `Steer-S1-RoboDojo`) on [Hugging Face (`Hanyangyu/Steer-S1-ckpt`)](https://huggingface.co/Hanyangyu/Steer-S1-ckpt) & [ModelScope (`hanyangyu1021/Steer-S1-ckpt`)](https://www.modelscope.ai/models/hanyangyu1021/Steer-S1-ckpt), and the RoboTwin 2.0 + RoboDojo spatial guidance datasets at [`hanyangyu1021/Steer-S1-data`](https://www.modelscope.ai/datasets/hanyangyu1021/Steer-S1-data) are now publicly available (arXiv link coming soon).
+- **[2026.12.10] Technical Report on arXiv!** Our paper is now available on [arXiv (`2612.15277`)](https://arxiv.org/pdf/2612.15277).
+- **[2026.12.08] Steer-S1 Initial Release!** Code, [Project Page](https://hanyangyu1021.github.io/Steer-S1), [YouTube Demo](https://youtu.be/6qsdo36M62k), all three checkpoints (`Steer-S1-Pretrain`, `Steer-S1-RoboTwin-2.0`, `Steer-S1-RoboDojo`) on [Hugging Face (`Hanyangyu/Steer-S1-ckpt`)](https://huggingface.co/Hanyangyu/Steer-S1-ckpt) & [ModelScope (`hanyangyu1021/Steer-S1-ckpt`)](https://www.modelscope.ai/models/hanyangyu1021/Steer-S1-ckpt), and the RoboTwin 2.0 + RoboDojo spatial guidance datasets at [`hanyangyu1021/Steer-S1-data`](https://www.modelscope.ai/datasets/hanyangyu1021/Steer-S1-data) are now publicly available.
 
 ---
 
@@ -272,7 +273,7 @@ docs/
 - [x] Release post-training, direct inference & evaluation code (`S1` and `S2+S1`)
 - [x] Release pretrained & fine-tuned checkpoints (`Steer-S1-Pretrain`, `Steer-S1-RoboTwin-2.0`, `Steer-S1-RoboDojo`)
 - [x] Release RoboTwin 2.0 & RoboDojo guidance datasets (`Steer-S1-data`)
-- [ ] Release paper on arXiv
+- [x] Release paper on arXiv ([arXiv:2612.15277](https://arxiv.org/pdf/2612.15277))
 - [ ] Release real-robot Tic-Tac-Toe guidance dataset
 
 ---
@@ -296,7 +297,7 @@ If you find Steer-S1 useful in your research, please consider citing:
 @article{yu2026steers1,
   title   = {Steer-S1: Scaling World-Action Models via Steerability Pretraining},
   author  = {Hanyang Yu and Haitao Lin and Qijin She and Wun Lam Yeung and Yu Liu and Yutong Wang and Jingbo Zhang and Zeyu Huang and He Zhang and Zeming Li and Ping Tan},
-  journal = {},
+  journal = {arXiv preprint arXiv:2612.15277},
   year    = {2026}
 }
 ```
