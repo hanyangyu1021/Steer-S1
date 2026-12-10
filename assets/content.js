@@ -10,7 +10,7 @@ window.STEER_CONTENT = {
 
   // Leave paper / model / video empty to show "Coming Soon"; fill any valid https URL to activate automatically.
   links: {
-    paper: '',
+    paper: 'https://arxiv.org/abs/2612.15277',
     code: 'https://github.com/hanyangyu1021/Steer-S1',
     video: 'https://youtu.be/6qsdo36M62k',
     model: 'https://www.modelscope.ai/models/hanyangyu1021/Steer-S1-ckpt'
@@ -437,7 +437,7 @@ window.STEER_CONTENT = {
   title   = {Steer-S1: Scaling World-Action Models via Steerability Pretraining},
   author  = {Hanyang Yu and Haitao Lin and Qijin She and Wun Lam Yeung and Yu Liu and
              Yutong Wang and Jingbo Zhang and Zeyu Huang and He Zhang and Zeming Li and Ping Tan},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.15277},
   year    = {2026}
 }`
 };
